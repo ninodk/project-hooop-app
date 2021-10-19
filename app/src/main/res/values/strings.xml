@@ -1,3 +1,9 @@
 <resources>
     <string name="app_name">devops-project-android-2122-h2-android</string>
+    <string name="ontdek_verzamel_en_verkoop_buitengewone_kunstwerk">Ontdek, verzamel en verkoop buitengewone kunstwerk</string>
+    <string name="logo">Logo</string>
+    <string name="artikel_afbeelding">Artikel Afbeelding</string>
+    <string name="de_tourtafel">De tourtafel</string>
+    <string name="jean_marie_waelkens">Jean-Marie Waelkens</string>
+    <string name="op_het_meest_universele_platform">Op het meest universele platform</string>
 </resources>

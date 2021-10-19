@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="H2">24sp</dimen>
+    <dimen name="pVet">18sp</dimen>
+    <dimen name="p">14sp</dimen>
+</resources>
