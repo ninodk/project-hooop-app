@@ -3,4 +3,5 @@
     <dimen name="H2">24sp</dimen>
     <dimen name="pVet">18sp</dimen>
     <dimen name="p">14sp</dimen>
+    <dimen name="H3">16sp</dimen>
 </resources>
