@@ -3,9 +3,12 @@
   <component name="DesignSurface">
     <option name="filePathToZoomLevelMap">
       <map>
+        <entry key="../../../../../../../../layout/custom_preview.xml" value="0.24322916666666666" />
         <entry key="app/src/main/res/drawable/ic_launcher_background.xml" value="0.24635416666666668" />
-        <entry key="app/src/main/res/layout/activity_main.xml" value="0.335" />
-        <entry key="app/src/main/res/layout/product_detail.xml" value="0.30932971014492755" />
+        <entry key="app/src/main/res/layout/activity_main.xml" value="0.16483516483516483" />
+        <entry key="app/src/main/res/layout/home_page.xml" value="0.32563405797101447" />
+        <entry key="app/src/main/res/layout/product_detail.xml" value="0.25" />
+        <entry key="app/src/main/res/layout/schilderijen_tonen.xml" value="0.32563405797101447" />
         <entry key="app/src/main/res/layout/veiling.xml" value="0.165" />
       </map>
     </option>

@@ -1,5 +1,5 @@
 <resources>
-    <string name="app_name">devops-project-android-2122-h2-android</string>
+    <string name="app_name">HOOOP</string>
     <string name="ontdek_verzamel_en_verkoop_buitengewone_kunstwerk">Ontdek, verzamel en verkoop buitengewone kunstwerk</string>
     <string name="logo">Logo</string>
     <string name="artikel_afbeelding">Artikel Afbeelding</string>
@@ -12,7 +12,7 @@
     <string name="huidige_prijs">Huidige prijs</string>
     <string name="_10_497_24">€10.497,24</string>
     <string name="mijn_bod">Mijn bod</string>
-    <string name="mijn_bod">Mijn bod</string>
+
     <string name="plaats_bod">Plaats bod</string>
     <string name="beschrijving">Beschrijving</string>
     <string name="details">Details</string>
