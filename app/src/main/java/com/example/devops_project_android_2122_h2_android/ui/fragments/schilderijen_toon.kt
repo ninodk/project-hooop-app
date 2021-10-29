@@ -47,6 +47,6 @@ class schilderijen_toon : Fragment() {
 
     private fun postToList() {
         for (i in 1..25)
-            addToList("Title $i", "Beschrijving $i", R.mipmap.ic_launcher_round)
+            addToList("Title $i", "Prijs $i", R.mipmap.ic_launcher_round)
     }
 }
