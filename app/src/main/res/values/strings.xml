@@ -23,6 +23,8 @@
     <string name="administratiekosten_20">Administratiekosten: €20</string>
     <string name="verzendingskosten_20">Verzendingskosten: €20</string>
     <string name="schilderijafbeeldinglijst">SchilderijAfbeeldingLijst</string>
+    <string name="open">open</string>
+    <string name="close">close</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
 </resources>
