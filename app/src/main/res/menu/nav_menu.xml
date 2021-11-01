@@ -8,41 +8,45 @@
     <item
         android:id="@+id/nav_home"
         android:icon="@drawable/ic_baseline_home_24"
-        android:title="Home" />
+        android:title="@string/home" />
 
     <item
         android:id="@+id/nav_schilderij"
         android:icon="@drawable/ic_baseline_assignment_24"
-        android:title="Schilderijen" />
+        android:title="@string/schilderijen" />
+        <item
+            android:id="@+id/nav_schilderij_item"
+            android:icon="@drawable/ic_baseline_assignment_24"
+            android:title="@string/Tijdelijk_Schilderij" />
 
     <item
         android:id="@+id/nav_settings"
         android:icon="@drawable/ic_baseline_settings_24"
-        android:title="Systeemvoorkeuren" />
+        android:title="@string/systeemvoorkeuren" />
     </group>
 
-    <item android:title="Profiel">
+    <item android:title="@string/profiel">
         <menu>
             <group>
             <item
                 android:id="@+id/nav_login"
                 android:icon="@drawable/ic_baseline_login_24"
-                android:title="Login" />
+                android:title="@string/login" />
         </group>
         </menu>
     </item>
 
-    <item android:title="Communicatie">
+    <item android:title="@string/communicatie">
         <menu>
             <group>
             <item
                 android:id="@+id/nav_share"
                 android:icon="@drawable/ic_baseline_share_24"
-                android:title="Share" />
+                android:title="@string/share" />
             <item
                 android:id="@+id/nav_rate_us"
                 android:icon="@drawable/ic_baseline_web_24"
-                android:title="Bekijk Onze Website" />
+                android:title="@string/bekijk_onze_website" />
         </group>
         </menu>
     </item>

@@ -5,14 +5,11 @@ import android.os.Bundle
 import android.view.MenuItem
 import android.widget.Toast
 import androidx.appcompat.app.ActionBarDrawerToggle
-import androidx.appcompat.app.AppCompatDialogFragment
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
-import androidx.recyclerview.widget.LinearLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.example.devops_project_android_2122_h2_android.R
 import com.example.devops_project_android_2122_h2_android.ui.fragments.HomeFragment
-import com.example.devops_project_android_2122_h2_android.ui.fragments.SchilderijFragment
+import com.example.devops_project_android_2122_h2_android.ui.fragments.Product_Item_Fragment
 import com.example.devops_project_android_2122_h2_android.ui.fragments.schilderijen_toon
 import com.google.android.material.navigation.NavigationView
 
@@ -43,6 +40,7 @@ class MainActivity : AppCompatActivity() {
             when(it.itemId){
                 R.id.nav_home-> replaceFragment(HomeFragment(),it.title.toString())
                 R.id.nav_schilderij-> replaceFragment(schilderijen_toon(),it.title.toString())
+                R.id.nav_schilderij_item-> replaceFragment(Product_Item_Fragment(),it.title.toString())
                 R.id.nav_login-> Toast.makeText(applicationContext,"Clicked Login",Toast.LENGTH_SHORT).show()
                 R.id.nav_rate_us-> Toast.makeText(applicationContext,"Clicked RateUs",Toast.LENGTH_SHORT).show()
                 R.id.nav_settings-> Toast.makeText(applicationContext,"Clicked Settings",Toast.LENGTH_SHORT).show()

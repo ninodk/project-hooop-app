@@ -18,13 +18,13 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:paddingTop="8dp"
-        android:text="John" />
+        android:text="@string/john" />
 
     <TextView
         style="@style/p"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="johnchow23@hotmail.com"
+        android:text="@string/johnchow23_hotmail_com"
         android:textAlignment="textStart" />
 
     <View

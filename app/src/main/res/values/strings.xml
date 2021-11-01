@@ -27,4 +27,15 @@
     <string name="close">close</string>
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
+    <string name="home">Home</string>
+    <string name="schilderijen">Schilderijen</string>
+    <string name="systeemvoorkeuren">Systeemvoorkeuren</string>
+    <string name="profiel">Profiel</string>
+    <string name="login">Login</string>
+    <string name="communicatie">Communicatie</string>
+    <string name="share">Share</string>
+    <string name="bekijk_onze_website">Bekijk Onze Website</string>
+    <string name="john">John</string>
+    <string name="johnchow23_hotmail_com">johnchow23@hotmail.com</string>
+    <string name="Tijdelijk_Schilderij">Tijdelijk Schilderij</string>
 </resources>
