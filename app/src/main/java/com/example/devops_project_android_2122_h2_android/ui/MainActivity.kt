@@ -33,8 +33,8 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
         drawerLayout = findViewById(R.id.drawerLayout)
 
-        val navController = this.findNavController(R.id.navHostFragment)
-        NavigationUI.setupActionBarWithNavController(this, navController, drawerLayout)
+//        val navController = this.findNavController(R.id.navHostFragment)
+//        NavigationUI.setupActionBarWithNavController(this, navController, drawerLayout)
 
 
 
@@ -63,10 +63,10 @@ class MainActivity : AppCompatActivity() {
 
     }
 
-    override fun onSupportNavigateUp(): Boolean {
-        val navController = this.findNavController(R.id.navHostFragment)
-        return NavigationUI.navigateUp(navController, drawerLayout)
-    }
+//    override fun onSupportNavigateUp(): Boolean {
+////        val navController = this.findNavController(R.id.navHostFragment)
+//        return NavigationUI.navigateUp(navController, drawerLayout)
+//    }
 
     //Een methode die de juiste fragmenten veranderen
     private fun replaceFragment(fragment: Fragment, title: String){
