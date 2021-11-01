@@ -6,26 +6,30 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
 import com.example.devops_project_android_2122_h2_android.ui.network.ArtworkApi
+import com.example.devops_project_android_2122_h2_android.ui.network.ArtworkProperty
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+enum class ArtworkApiStatus { LOADING, ERROR, DONE }
 
 class KunstwerkToonViewModel(
     val database : HoopDatabaseDAO,
     //val database: HoopService,
     application: Application
 ) : AndroidViewModel(application) {
-
-    //var kunstwerken = database.getArtworks()
-    var kunstwerken = database.getAllKunstwerkLive()
-    private val _response = MutableLiveData<String>()
+    private val _status = MutableLiveData<ArtworkApiStatus>()
 
     // The external immutable LiveData for the response String
-    val response: LiveData<String>
-        get() = _response
-    private var viewModelJob = Job()
+    val status: LiveData<ArtworkApiStatus>
+        get() = _status
 
+    private val _artwork = MutableLiveData<List<ArtworkProperty>>()
+
+    val artwork: LiveData<List<ArtworkProperty>>
+        get() = _artwork
+
+    private var viewModelJob = Job()
     private val coroutineScope = CoroutineScope(viewModelJob + Dispatchers.Main)
 
     private val _navigateToKunstwerkDetail = MutableLiveData<Long?>()
@@ -44,26 +48,26 @@ class KunstwerkToonViewModel(
         _navigateToKunstwerkDetail.value = null
     }
 
-
     private fun getArtwork() {
         coroutineScope.launch {
-            var getArtDeferred = ArtworkApi.retrofitService.getProperties()
+            var getPropertiesDeferred = ArtworkApi.retrofitService.getArtwork()
             try {
-                var listResult = getArtDeferred.await()
-                _response.value = "succes: ${listResult.totalAmount} Artwork retrievedNEW ${listResult.artworks.first().id}"
-               // kunstwerken = database.getArtworks()
+                _status.value = ArtworkApiStatus.LOADING
+                //dit word gerunt op een thread door Retrofit
+                var listResult = getPropertiesDeferred.await()
+                _status.value = ArtworkApiStatus.DONE
+                _artwork.value = listResult
+            } catch (t: Throwable) {
+                _status.value = ArtworkApiStatus.ERROR
+                _artwork.value = ArrayList()
             }
-            catch (e : Exception){
-                _response.value = "Failure: ${e.message}"
-
-            }
-
-
         }
     }
+
 
     override fun onCleared() {
         super.onCleared()
         viewModelJob.cancel()
     }
+
 }

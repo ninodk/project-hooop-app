@@ -40,17 +40,17 @@ class KunstwerkToevoegenFragment : Fragment() {
         binding.setLifecycleOwner (this)
 
         setOnClickListeners()
-        viewModel.saveEvent.observe(viewLifecycleOwner, Observer { saveEvent ->
-            if (saveEvent) {
-                viewModel.saveKunstwerk(
-                    binding.titleKunstwerkEditTextView.text.toString(),
-                    binding.prijsKunstwerkEditTextView.text.toString().toDouble()
-                )
-                //navigate back to the joke screen
-                //view?.findNavController()?.navigate(AddJokeFragmentDirections.actionAddJokeFragmentToJokeFragment())
-                viewModel.saveEventDone()
-            }
-        })
+//        viewModel.saveEvent.observe(viewLifecycleOwner, Observer { saveEvent ->
+//            if (saveEvent) {
+//                viewModel.saveKunstwerk(
+//                    binding.titleKunstwerkEditTextView.text.toString(),
+//                    binding.prijsKunstwerkEditTextView.text.toString().toDouble()
+//                )
+//                //navigate back to the joke screen
+//                //view?.findNavController()?.navigate(AddJokeFragmentDirections.actionAddJokeFragmentToJokeFragment())
+//                viewModel.saveEventDone()
+//            }
+//        })
         return binding.root
 
     }
