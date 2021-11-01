@@ -4,23 +4,20 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/navigation"
     app:startDestination="@id/homeFragment">
-
-    <fragment
-        android:id="@+id/schilderijFragmentToon"
-        android:name="com.example.devops_project_android_2122_h2_android.ui.fragments.schilderijen_toon"
-        android:label="fragment_schilderij"
-        tools:layout="@layout/Kunstwerk_tonen" >
-        <action
-            android:id="@+id/action_schilderijFragment_to_homeFragment2"
-            app:destination="@id/homeFragment" />
-    </fragment>
     <fragment
         android:id="@+id/homeFragment"
-        android:name="com.example.devops_project_android_2122_h2_android.ui.fragments.HomeFragment"
-        android:label="fragment_home"
-        tools:layout="@layout/fragment_home" >
+        android:name="com.example.devops_project_android_2122_h2_android.ui.home.HomeFragment"
+        android:label="HomeFragment" >
         <action
-            android:id="@+id/action_homeFragment2_to_schilderijFragment"
-            app:destination="@id/schilderijFragmentToon" />
+            android:id="@+id/action_homeFragment_to_kunstwerkFragment2"
+            app:destination="@id/kunstwerkFragment2" />
+    </fragment>
+    <fragment
+        android:id="@+id/kunstwerkFragment2"
+        android:name="com.example.devops_project_android_2122_h2_android.ui.fragments.KunstwerkFragment"
+        android:label="KunstwerkFragment" >
+        <action
+            android:id="@+id/action_kunstwerkFragment2_to_homeFragment"
+            app:destination="@id/homeFragment" />
     </fragment>
 </navigation>
