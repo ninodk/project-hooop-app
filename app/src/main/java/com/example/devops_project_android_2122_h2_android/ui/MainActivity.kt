@@ -1,0 +1,72 @@
+package com.example.devops_project_android_2122_h2_android.ui
+
+import androidx.appcompat.app.AppCompatActivity
+import android.os.Bundle
+import android.view.MenuItem
+import android.widget.Toast
+import androidx.appcompat.app.ActionBarDrawerToggle
+import androidx.drawerlayout.widget.DrawerLayout
+import androidx.fragment.app.Fragment
+import com.example.devops_project_android_2122_h2_android.R
+import com.example.devops_project_android_2122_h2_android.ui.fragments.HomeFragment
+import com.example.devops_project_android_2122_h2_android.ui.fragments.Product_Item_Fragment
+import com.example.devops_project_android_2122_h2_android.ui.fragments.schilderijen_toon
+import com.google.android.material.navigation.NavigationView
+
+class MainActivity : AppCompatActivity() {
+
+    //Voor Nagivatie
+    lateinit var toggle: ActionBarDrawerToggle
+
+    //Voor Fragments toe te voegen aan Navigatie
+    lateinit var drawerLayout: DrawerLayout
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_main)
+
+        drawerLayout = findViewById(R.id.drawerLayout)
+        val navView : NavigationView = findViewById(R.id.navView)
+        //Voor Nagivatie
+        //open en close in values
+        toggle = ActionBarDrawerToggle(this,drawerLayout,R.string.open,R.string.close)
+        drawerLayout.addDrawerListener(toggle)
+        toggle.syncState()
+
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
+        navView.setNavigationItemSelectedListener {
+            it.isChecked = true
+            when(it.itemId){
+                R.id.nav_home-> replaceFragment(HomeFragment(),it.title.toString())
+                R.id.nav_schilderij-> replaceFragment(schilderijen_toon(),it.title.toString())
+                R.id.nav_schilderij_item-> replaceFragment(Product_Item_Fragment(),it.title.toString())
+                R.id.nav_login-> Toast.makeText(applicationContext,"Clicked Login",Toast.LENGTH_SHORT).show()
+                R.id.nav_rate_us-> Toast.makeText(applicationContext,"Clicked RateUs",Toast.LENGTH_SHORT).show()
+                R.id.nav_settings-> Toast.makeText(applicationContext,"Clicked Settings",Toast.LENGTH_SHORT).show()
+                R.id.nav_share-> Toast.makeText(applicationContext,"Clicked Share",Toast.LENGTH_SHORT).show()
+            }
+            true
+        }
+
+    }
+
+    //Een methode die de juiste fragmenten veranderen
+    private fun replaceFragment(fragment: Fragment, title: String){
+        val fragmentManager = supportFragmentManager
+        val fragmentTransaction = fragmentManager.beginTransaction()
+        fragmentTransaction.replace(R.id.frameLayout,fragment)
+        fragmentTransaction.commit()
+        drawerLayout.closeDrawers()
+        setTitle(title)
+    }
+
+    //Om te kijken of de menu Item aangevinkt is of niet
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (toggle.onOptionsItemSelected(item)){
+            return true
+        }
+        return super.onOptionsItemSelected(item)
+    }
+
+}
