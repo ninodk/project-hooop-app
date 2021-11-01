@@ -6,8 +6,11 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Transformations
 import androidx.lifecycle.ViewModel
+import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
 
 class Kunstwerk_ItemViewModel :  ViewModel() {
+    val kunstwerk = KunstwerkData()
+
     companion object {
         // These represent different important times
         // Dit is wnr het bieding over is
@@ -31,9 +34,6 @@ class Kunstwerk_ItemViewModel :  ViewModel() {
     val currentTimeString = Transformations.map(currentTime) { time ->
         DateUtils.formatElapsedTime(time)
     }
-
-
-
 
     private val _biedingFinish = MutableLiveData<Boolean>()
     val biedingFinish: LiveData<Boolean>
