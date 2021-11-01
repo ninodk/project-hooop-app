@@ -18,7 +18,9 @@
             android:id="@+id/parent_view"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="@color/grey_10">
+            android:layout_marginBottom="60dp"
+            android:background="@color/grey_10"
+            app:layout_constraintBottom_toBottomOf="parent">
 
             <!--    <com.google.android.material.appbar.AppBarLayout-->
             <!--        android:id="@+id/appbar"-->
@@ -196,6 +198,44 @@
                         android:layout_width="0dp"
                         android:layout_height="@dimen/spacing_middle" />
 
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="@dimen/spacing_large" />
+
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardBackgroundColor="@android:color/white"
+                        app:cardCornerRadius="0dp"
+                        app:cardElevation="2dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/spacing_large"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_semibold"
+                                android:text="@string/verplichte_kosten"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                                android:textColor="@color/grey_90" />
+
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/spacing_medium"
+                                android:text="@string/kosten_detail"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                android:textColor="@color/grey_60" />
+
+
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
 
 
                     <View
@@ -550,19 +590,6 @@
     <!--                    app:layout_constraintStart_toStartOf="parent"-->
     <!--                    app:layout_constraintTop_toBottomOf="@id/detail_beschrijvingBeschrijving_textView" />-->
 
-    <!--                <TextView-->
-    <!--                    android:id="@+id/VerplichteKosten_title_textview"-->
-    <!--                    android:layout_width="match_parent"-->
-    <!--                    android:layout_height="wrap_content"-->
-    <!--                    android:layout_marginHorizontal="@dimen/plaats_10"-->
-    <!--                    android:layout_marginTop="@dimen/plaats_10"-->
-    <!--                    android:text="@string/verplichte_kosten"-->
-    <!--                    android:textColor="@android:color/black"-->
-    <!--                    android:textSize="18sp"-->
-    <!--                    android:textStyle="bold"-->
-    <!--                    app:layout_constraintEnd_toEndOf="parent"-->
-    <!--                    app:layout_constraintStart_toStartOf="parent"-->
-    <!--                    app:layout_constraintTop_toBottomOf="@id/detail_beschrijvingBeschrijving_textView" />-->
 
     <!--                <TextView-->
     <!--                    android:id="@+id/detail_VerplichteKostenTekst_textView"-->

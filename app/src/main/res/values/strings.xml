@@ -71,6 +71,18 @@
     <string name="titel_kunstwerk">Titel Kunstwerk</string>
     <string name="toevoegen">Toevoegen</string>
     <string name="databse_legen">DATABASE LEGEN</string>
+    <string name="euro">€ %s</string>
+    <string name="verzending">Verzending</string>
+    <string name="naam">Naam</string>
+    <string name="gsm">GSM</string>
+    <string name="adres">Adres</string>
+    <string name="gemeente">Gemeente</string>
+    <string name="stad">Stad</string>
+    <string name="postcode">Postcode</string>
+    <string name="betaalmethode">Betaalmethode</string>
+    <string name="paypal">PayPal</string>
+    <string name="bestel_nu">Bestel nu</string>
+    <string name="checkout">Checkout</string>
 
 
 </resources>
