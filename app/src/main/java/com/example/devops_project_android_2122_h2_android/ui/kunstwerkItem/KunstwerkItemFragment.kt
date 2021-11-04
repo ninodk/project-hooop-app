@@ -28,6 +28,8 @@ class Product_Item_Fragment : Fragment() {
         // Get the viewmodel
         viewModel = ViewModelProvider(this).get(Kunstwerk_ItemViewModel::class.java)
 
+        binding.kunstwerkViewModel = viewModel
+
 
         // Specify the current activity as the lifecycle owner of the binding. This is used so that
         // the binding can observe LiveData updates
@@ -35,6 +37,4 @@ class Product_Item_Fragment : Fragment() {
        return binding.root
 
     }
-
-
 }

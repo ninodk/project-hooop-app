@@ -21,20 +21,26 @@ class Kunstwerk_ItemViewModel :  ViewModel() {
         // Dit is het totaal aantal tijd in de bieding
         const val COUNTDOWN_TIME = 60000L
     }
+    private val timer: CountDownTimer
+
     //current Time
     private val _currentTime = MutableLiveData<Long>()
     val currentTime: LiveData<Long>
         get() = _currentTime
 
-    private val _biedingFinish = MutableLiveData<Boolean>()
-    val biedingFinish: LiveData<Boolean>
-        get() = _biedingFinish
-
     val currentTimeString = Transformations.map(currentTime) { time ->
         DateUtils.formatElapsedTime(time)
     }
 
-    private val timer: CountDownTimer
+
+
+
+    private val _biedingFinish = MutableLiveData<Boolean>()
+    val biedingFinish: LiveData<Boolean>
+        get() = _biedingFinish
+
+
+
 
     init {
         timer = object : CountDownTimer(COUNTDOWN_TIME, ONE_SECOND) {
