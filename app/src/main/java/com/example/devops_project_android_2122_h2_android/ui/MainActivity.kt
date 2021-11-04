@@ -8,9 +8,10 @@ import androidx.appcompat.app.ActionBarDrawerToggle
 import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import com.example.devops_project_android_2122_h2_android.R
-import com.example.devops_project_android_2122_h2_android.ui.fragments.HomeFragment
-import com.example.devops_project_android_2122_h2_android.ui.fragments.OverOns_Fragment
-import com.example.devops_project_android_2122_h2_android.ui.fragments.Product_Item_Fragment
+import com.example.devops_project_android_2122_h2_android.ui.home.HomeFragment
+import com.example.devops_project_android_2122_h2_android.ui.kunstwerkItem.Product_Item_Fragment
+import com.example.devops_project_android_2122_h2_android.ui.overons.OverOns_Fragment
+
 import com.example.devops_project_android_2122_h2_android.ui.fragments.KunstwerkFragment
 //import com.example.devops_project_android_2122_h2_android.ui.fragments.schilderijen_toon
 import com.google.android.material.navigation.NavigationView

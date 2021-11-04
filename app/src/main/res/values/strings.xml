@@ -53,5 +53,7 @@
       \t  <li>AdministratieKosten: €20</li>
         \n\t <li>Verzendingskosten: €20</li>
        </string>
+    <string name="maakt_hoooppoppen">Maakt Hoooppoppen</string>
+    <string name="jean_marie">Jean Marie</string>
 
 </resources>

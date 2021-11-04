@@ -1,61 +1,66 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    xmlns:tools="http://schemas.android.com/tools">
 
-    <ScrollView
-        android:id="@+id/scrollView2"
-        android:layout_width="413dp"
-        android:layout_height="684dp"
-        android:layout_marginTop="24dp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            app:layout_constraintTop_toBottomOf="@+id/OverOnsTitel_textView">
+    <androidx.constraintlayout.widget.ConstraintLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
 
-            <TextView
-                android:id="@+id/OverOnsTitel_textView"
-                style="@style/h2"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="@string/over_hooop"
-                android:textAlignment="center" />
-            <TextView
-                android:id="@+id/OverOnsTussenTitel_textView"
-                style="@style/h2"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:text="@string/filosofie_en_historiek"
-                android:textAlignment="center" />
+        <ScrollView
+            android:id="@+id/scrollView2"
+            android:layout_width="413dp"
+            android:layout_height="684dp"
+            android:layout_marginTop="24dp"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent">
 
-            <TextView
-                android:id="@+id/OverOnsTekst1_textView"
-                style="@style/p"
-                android:layout_width="wrap_content"
-                android:layout_height="match_parent"
-                android:text="@string/tafelmaker_jean_marie_waelkens_is_al_jaren_gepassioneerd_door_het_ontwerpen_en_cre_ren_van_ambachtelijke_tafels_stoelen_en_banken_op_maat" />
-
-            <TextView
-                android:id="@+id/OverOnsText2_textView"
+            <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:text="@string/hij_ontwerpt_zijn_meubels_met_respect_voor_authentieke_natuurlijke_materialen_en_met_liefde_voor_het_eindproduct_zijn_creaties_zijn_dan_ook_stuk_voor_stuk_meubels_met_een_ziel_die_een_grote_warmte_en_klasse_uitstralen" />
+                android:orientation="vertical"
+                app:layout_constraintTop_toBottomOf="@+id/OverOnsTitel_textView">
 
-            <ImageView
-                android:id="@+id/OveronsAfbeelding_imageView"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:contentDescription="Overons_Afbeelding"
-                android:src="@drawable/overons_afbeelding" />
-        </LinearLayout>
-    </ScrollView>
-</androidx.constraintlayout.widget.ConstraintLayout>
+                <TextView
+                    android:id="@+id/OverOnsTitel_textView"
+                    style="@style/h2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="@string/over_hooop"
+                    android:textAlignment="center" />
+                <TextView
+                    android:id="@+id/OverOnsTussenTitel_textView"
+                    style="@style/h2"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:text="@string/filosofie_en_historiek"
+                    android:textAlignment="center" />
+
+                <TextView
+                    android:id="@+id/OverOnsTekst1_textView"
+                    style="@style/p"
+                    android:layout_width="wrap_content"
+                    android:layout_height="match_parent"
+                    android:text="@string/tafelmaker_jean_marie_waelkens_is_al_jaren_gepassioneerd_door_het_ontwerpen_en_cre_ren_van_ambachtelijke_tafels_stoelen_en_banken_op_maat" />
+
+                <TextView
+                    android:id="@+id/OverOnsText2_textView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="16dp"
+                    android:text="@string/hij_ontwerpt_zijn_meubels_met_respect_voor_authentieke_natuurlijke_materialen_en_met_liefde_voor_het_eindproduct_zijn_creaties_zijn_dan_ook_stuk_voor_stuk_meubels_met_een_ziel_die_een_grote_warmte_en_klasse_uitstralen" />
+
+                <ImageView
+                    android:id="@+id/OveronsAfbeelding_imageView"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:contentDescription="Overons_Afbeelding"
+                    android:src="@drawable/overons_afbeelding" />
+            </LinearLayout>
+        </ScrollView>
+    </androidx.constraintlayout.widget.ConstraintLayout>
+</layout>

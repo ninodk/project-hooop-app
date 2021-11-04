@@ -1,0 +1,37 @@
+package com.example.devops_project_android_2122_h2_android.ui.overons
+
+import android.os.Bundle
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
+import com.example.devops_project_android_2122_h2_android.R
+import com.example.devops_project_android_2122_h2_android.databinding.FragmentOverOnsBinding
+
+class OverOns_Fragment : Fragment() {
+    private lateinit var binding: FragmentOverOnsBinding
+
+
+    override fun onCreateView(
+        inflater: LayoutInflater, container: ViewGroup?,
+        savedInstanceState: Bundle?
+    ): View? {
+        binding = DataBindingUtil.inflate(
+            inflater,
+            R.layout.fragment_over_ons_,
+            container,
+            false
+        )
+        // Get the viewmodel
+
+
+        // Specify the current activity as the lifecycle owner of the binding. This is used so that
+        // the binding can observe LiveData updates
+        binding.setLifecycleOwner(this)
+        return binding.root
+
+    }
+
+
+}
