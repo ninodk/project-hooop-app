@@ -27,5 +27,16 @@
         <item name="android:fontFamily">@font/poppins</item>
         <item name="android:textSize">14sp</item>
     </style>
+    <style name="textViewStyle" parent="Widget.AppCompat.TextView">
+        <item name="android:fontFamily">@font/poppins</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:textSize">@dimen/norm_text_size</item>
+        <item name="android:padding">@dimen/space_three</item>
+        <item name="layout_constraintHorizontal_bias">0</item>
+        <item name="android:layout_margin">@dimen/space_three</item>
+        <item name="android:textColor">@android:color/black</item>
+    </style>
+
+
 
 </resources>

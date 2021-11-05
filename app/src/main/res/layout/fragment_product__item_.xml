@@ -3,12 +3,12 @@
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="wrap_content"
-    android:layout_height="wrap_content">
+    android:layout_height="match_parent">
 
     <ImageView
         android:id="@+id/imageView5"
-        android:layout_width="wrap_content"
-        android:layout_height="316dp"
+        android:layout_width="415dp"
+        android:layout_height="169dp"
         android:contentDescription="@string/veilig_afbeelding"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -50,6 +50,7 @@
             android:text="@string/verkoop_eindigt_in_4_dagen_14_oktober_2021_om_20_00_cest"
             android:textColor="#616161"
             android:textSize="@dimen/p"
+            app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -100,11 +101,13 @@
     </androidx.constraintlayout.widget.ConstraintLayout>
 
     <ScrollView
-        android:layout_width="384dp"
-        android:layout_height="143dp"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
         android:layout_marginStart="16dp"
         android:layout_marginTop="8dp"
         android:layout_marginEnd="16dp"
+        android:layout_marginBottom="16dp"
+        app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@+id/constraintLayout">
@@ -114,77 +117,166 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <TextView
-                android:id="@+id/textView5"
+            <androidx.constraintlayout.widget.ConstraintLayout
+                android:id="@+id/detail_Kunstnaar_ConstraintLayout"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
+                android:layout_margin="@dimen/plaats_10"
+                android:background="@drawable/achtergrond_item"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent">
+
+                <TextView
+                    android:id="@+id/detail_kunstenaar"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="@dimen/space_four"
+                    android:fontFamily="@font/poppins"
+                    android:text="Jean Marie"
+                    android:textColor="@android:color/black"
+                    android:textSize="10sp"
+                    android:textStyle="bold"
+                    app:layout_constraintStart_toEndOf="@+id/detail_kunstnaarPF_ImageView"
+                    app:layout_constraintTop_toTopOf="parent" />
+
+                <de.hdodenhof.circleimageview.CircleImageView
+                    android:id="@+id/detail_kunstnaarPF_ImageView"
+                    android:layout_width="40dp"
+                    android:layout_height="40dp"
+                    android:layout_marginHorizontal="@dimen/space_four"
+                    android:layout_marginVertical="@dimen/plaats_10"
+                    android:src="@drawable/jean_marie"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toStartOf="@id/detail_kunstnaarPF_ImageView"
+                    app:layout_constraintHorizontal_bias="0"
+                    app:layout_constraintHorizontal_chainStyle="packed"
+                    app:layout_constraintStart_toStartOf="parent"
+                    app:layout_constraintTop_toTopOf="parent"
+                    app:layout_constraintVertical_bias="0" />
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_margin="@dimen/space_four"
+                    android:layout_marginStart="16dp"
+                    android:fontFamily="@font/poppins"
+                    android:text="Maakt Hoooppoppen"
+                    android:textColor="@android:color/black"
+                    android:textSize="@dimen/norm_text_size"
+                    android:textStyle="italic"
+                    app:layout_constraintBottom_toBottomOf="parent"
+                    app:layout_constraintEnd_toEndOf="parent"
+                    app:layout_constraintStart_toEndOf="@id/detail_kunstnaarPF_ImageView" />
+
+
+            </androidx.constraintlayout.widget.ConstraintLayout>
+
+            <TextView
+                android:id="@+id/detail_hoogtepunt_Textview"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/plaats_10"
+                android:layout_marginTop="@dimen/plaats_10"
+                android:text="@string/hoogtepunten"
+                android:textColor="@android:color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detail_kunstenaar" />
+
+            <TextView
+                android:id="@+id/detail_hoogtepuntText_TextView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/plaats_10"
+                android:lineSpacingExtra="@dimen/space_three"
+                android:padding="@dimen/space_three"
+                android:text="@string/hoogtepunt_beschrijving"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/norm_text_size"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detail_hoogtepunt_Textview" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="@dimen/plaats_10"
+                android:background="@color/off_white"
+                app:layout_constraintBottom_toTopOf="@id/detail_beschrijvingTitel_textView"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detail_hoogtepuntText_TextView" />
+
+            <TextView
+                android:id="@+id/detail_beschrijvingTitel_textView"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="@dimen/plaats_10"
+                android:layout_marginTop="@dimen/plaats_10"
                 android:text="@string/beschrijving"
-                android:textAlignment="center"
-                android:textSize="16sp" />
+                android:textColor="@android:color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detail_hoogtepuntText_TextView" />
 
             <TextView
-                android:id="@+id/textView9"
+                android:id="@+id/detail_beschrijvingBeschrijving_textView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins"
-                tools:text="Deze pop is het allereerste uit zijn collectie." />
+                android:layout_marginHorizontal="@dimen/plaats_10"
+                android:lineSpacingExtra="@dimen/space_three"
+                android:padding="@dimen/space_three"
+                android:text="@string/deze_pop_is_de_allereerste_uit_de_collectie"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/norm_text_size"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detail_beschrijvingTitel_textView" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginHorizontal="@dimen/plaats_10"
+                android:background="@color/off_white"
+                app:layout_constraintBottom_toTopOf="@id/detail_beschrijvingBeschrijving_textView"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detail_beschrijvingBeschrijving_textView" />
 
             <TextView
-                android:id="@+id/textView10"
+                android:id="@+id/VerplichteKosten_title_textview"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="@string/details"
-                android:textAlignment="center"
-                android:textSize="16sp" />
-
-            <TextView
-                android:id="@+id/textView11"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/eerste_pop" />
-
-            <TextView
-                android:id="@+id/textView12"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
-                android:text="@string/over_hoooppoppen"
-                android:textAlignment="center"
-                android:textSize="16sp" />
-
-            <TextView
-                android:id="@+id/textView13"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins"
-                android:text="@string/houten_hooop_poppen_dromen_hopen_geloven" />
-
-            <TextView
-                android:id="@+id/textView14"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins_bold"
+                android:layout_marginHorizontal="@dimen/plaats_10"
+                android:layout_marginTop="@dimen/plaats_10"
                 android:text="@string/verplichte_kosten"
-                android:textAlignment="center"
-                android:textSize="16sp" />
+                android:textColor="@android:color/black"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/detail_beschrijvingBeschrijving_textView" />
 
             <TextView
-                android:id="@+id/textView15"
+                android:id="@+id/detail_VerplichteKostenTekst_textView"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins"
-                android:text="@string/administratiekosten_20"
-                android:textAlignment="center" />
+                android:layout_marginHorizontal="@dimen/plaats_10"
+                android:lineSpacingExtra="@dimen/space_three"
+                android:padding="@dimen/space_three"
+                android:text="@string/kosten_detail"
+                android:textColor="@android:color/black"
+                android:textSize="@dimen/norm_text_size"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/VerplichteKosten_title_textview" />
 
-            <TextView
-                android:id="@+id/textView16"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:fontFamily="@font/poppins"
-                android:text="@string/verzendingskosten_20"
-                android:textAlignment="center" />
+
         </LinearLayout>
     </ScrollView>
 

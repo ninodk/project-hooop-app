@@ -14,14 +14,11 @@
     <string name="mijn_bod">Mijn bod</string>
 
     <string name="plaats_bod">Plaats bod</string>
-    <string name="beschrijving">Beschrijving</string>
+
     <string name="details">Details</string>
     <string name="eerste_pop">Eerste pop</string>
     <string name="over_hoooppoppen">Over HOOOPPoppen</string>
     <string name="houten_hooop_poppen_dromen_hopen_geloven">Houten hooop poppen: dromen hopen geloven</string>
-    <string name="verplichte_kosten">Verplichte kosten</string>
-    <string name="administratiekosten_20">Administratiekosten: €20</string>
-    <string name="verzendingskosten_20">Verzendingskosten: €20</string>
     <string name="schilderijafbeeldinglijst">SchilderijAfbeeldingLijst</string>
     <string name="open">open</string>
     <string name="close">close</string>
@@ -43,4 +40,18 @@
     <string name="tafelmaker_jean_marie_waelkens_is_al_jaren_gepassioneerd_door_het_ontwerpen_en_cre_ren_van_ambachtelijke_tafels_stoelen_en_banken_op_maat">Tafelmaker Jean-Marie Waelkens is al jaren gepassioneerd door het ontwerpen en creëren van ambachtelijke tafels, stoelen en banken op maat.</string>
     <string name="hij_ontwerpt_zijn_meubels_met_respect_voor_authentieke_natuurlijke_materialen_en_met_liefde_voor_het_eindproduct_zijn_creaties_zijn_dan_ook_stuk_voor_stuk_meubels_met_een_ziel_die_een_grote_warmte_en_klasse_uitstralen">Hij ontwerpt zijn meubels met respect voor authentieke, natuurlijke materialen en met liefde voor het eindproduct. Zijn creaties zijn dan ook stuk voor stuk meubels met een ziel, die een grote warmte en klasse uitstralen</string>
     <string name="over_ons">Over Ons</string>
+    <string name="hoogtepunten">Hoogtepunten</string>
+    <string name="hoogtepunt_beschrijving"><i>Deze kunstwerk </i>is een van de beste kunstwerk:
+        \n\t <li>Langdurig project</li>
+        \n\t <li>Gebruikt ongebruikte hout</li>
+        \n\t <li>perfect voor versiering</li>
+       </string>
+    <string name="beschrijving">Beschrijving</string>
+    <string name="deze_pop_is_de_allereerste_uit_de_collectie">Deze pop is de allereerste uit de collectie</string>
+    <string name="verplichte_kosten">Verplichte kosten</string>
+    <string name="kosten_detail">
+      \t  <li>AdministratieKosten: €20</li>
+        \n\t <li>Verzendingskosten: €20</li>
+       </string>
+
 </resources>
