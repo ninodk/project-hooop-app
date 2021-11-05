@@ -11,7 +11,9 @@
         <entry key="app/src/main/res/drawable/ic_baseline_web_24.xml" value="0.3182291666666667" />
         <entry key="app/src/main/res/drawable/ic_launcher_background.xml" value="0.24635416666666668" />
         <entry key="app/src/main/res/layout/activity_main.xml" value="0.16483516483516483" />
+        <entry key="app/src/main/res/layout/fragment_about.xml" value="0.1" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.21041666666666667" />
+        <entry key="app/src/main/res/layout/fragment_over_ons_.xml" value="0.21510416666666668" />
         <entry key="app/src/main/res/layout/fragment_product__item_.xml" value="0.20625" />
         <entry key="app/src/main/res/layout/fragment_product_item.xml" value="0.2203125" />
         <entry key="app/src/main/res/layout/fragment_schilderij.xml" value="0.21041666666666667" />

@@ -9,6 +9,7 @@ import androidx.drawerlayout.widget.DrawerLayout
 import androidx.fragment.app.Fragment
 import com.example.devops_project_android_2122_h2_android.R
 import com.example.devops_project_android_2122_h2_android.ui.fragments.HomeFragment
+import com.example.devops_project_android_2122_h2_android.ui.fragments.OverOns_Fragment
 import com.example.devops_project_android_2122_h2_android.ui.fragments.Product_Item_Fragment
 import com.example.devops_project_android_2122_h2_android.ui.fragments.schilderijen_toon
 import com.google.android.material.navigation.NavigationView
@@ -43,7 +44,7 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_schilderij_item-> replaceFragment(Product_Item_Fragment(),it.title.toString())
                 R.id.nav_login-> Toast.makeText(applicationContext,"Clicked Login",Toast.LENGTH_SHORT).show()
                 R.id.nav_rate_us-> Toast.makeText(applicationContext,"Clicked RateUs",Toast.LENGTH_SHORT).show()
-                R.id.nav_settings-> Toast.makeText(applicationContext,"Clicked Settings",Toast.LENGTH_SHORT).show()
+                R.id.nav_Overons-> replaceFragment(OverOns_Fragment(),it.title.toString())
                 R.id.nav_share-> Toast.makeText(applicationContext,"Clicked Share",Toast.LENGTH_SHORT).show()
             }
             true
