@@ -9,34 +9,36 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.example.devops_project_android_2122_h2_android.R
-import com.example.devops_project_android_2122_h2_android.ui.SchilderijRecycleViewAdapter
+import com.example.devops_project_android_2122_h2_android.ui.KunstwerkenRecycleViewAdapter
 
-class schilderijen_toon : Fragment() {
+class KunstwerkFragment : Fragment() {
+
     private var titelLijst = mutableListOf<String>()
     private var beschrijvingLijst = mutableListOf<String>()
     private var AfbeeldingLijst = mutableListOf<Int>()
 
     companion object {
-        fun newInstance() = schilderijen_toon()
+        fun newInstance() = KunstwerkFragment()
     }
 
-    private lateinit var viewModel: SchilderijenToonViewModel
+    private lateinit var viewModel: KunstwerkToonViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
-        return inflater.inflate(R.layout.schilderijen_toon_fragment, container, false)
+        return inflater.inflate(R.layout.kunstwerken_toon_fragment, container, false)
     }
 
     override fun onActivityCreated(savedInstanceState: Bundle?) {
+
         super.onActivityCreated(savedInstanceState)
-        viewModel = ViewModelProvider(this).get(SchilderijenToonViewModel::class.java)
+        viewModel = ViewModelProvider(this).get(KunstwerkToonViewModel::class.java)
         postToList()
         var schilderijen = view?.findViewById(R.id.schilderijen_recyclerView) as RecyclerView
         schilderijen.layoutManager = LinearLayoutManager(activity)
         schilderijen.adapter =
-            SchilderijRecycleViewAdapter(titelLijst, beschrijvingLijst, AfbeeldingLijst)
+            KunstwerkenRecycleViewAdapter(titelLijst, beschrijvingLijst, AfbeeldingLijst)
     }
 
     private fun addToList(title: String, beschrijving: String, image: Int) {
@@ -49,4 +51,6 @@ class schilderijen_toon : Fragment() {
         for (i in 1..25)
             addToList("Title $i", "Prijs $i", R.mipmap.ic_launcher_round)
     }
+
+
 }

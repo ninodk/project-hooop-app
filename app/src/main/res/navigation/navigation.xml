@@ -9,7 +9,7 @@
         android:id="@+id/schilderijFragmentToon"
         android:name="com.example.devops_project_android_2122_h2_android.ui.fragments.schilderijen_toon"
         android:label="fragment_schilderij"
-        tools:layout="@layout/schilderijen_tonen" >
+        tools:layout="@layout/Kunstwerk_tonen" >
         <action
             android:id="@+id/action_schilderijFragment_to_homeFragment2"
             app:destination="@id/homeFragment" />
