@@ -1,4 +1,4 @@
-package com.example.devops_project_android_2122_h2_android.ui
+package com.example.devops_project_android_2122_h2_android.ui.fragments
 
 import android.view.LayoutInflater
 import android.view.View
@@ -9,8 +9,8 @@ import android.widget.Toast
 import androidx.recyclerview.widget.RecyclerView
 import com.example.devops_project_android_2122_h2_android.R
 
-class SchilderijRecycleViewAdapter(private var titles: List<String>,private var beschrijvingen: List<String>, private var afbeeldingen: List<Int>):
-    RecyclerView.Adapter<SchilderijRecycleViewAdapter.ViewHolder>(){
+class KunstwerkenRecycleViewAdapter(private var titles: List<String>, private var beschrijvingen: List<String>, private var afbeeldingen: List<Int>):
+    RecyclerView.Adapter<KunstwerkenRecycleViewAdapter.ViewHolder>(){
     inner class ViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView){
         val itemTitle: TextView = itemView.findViewById(R.id.titel_textView)
         val itemBeschrijving: TextView = itemView.findViewById(R.id.beschrijving_textView)
@@ -25,7 +25,7 @@ class SchilderijRecycleViewAdapter(private var titles: List<String>,private var 
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-        val v = LayoutInflater.from(parent.context).inflate(R.layout.schilderijen_tonen,parent,false)
+        val v = LayoutInflater.from(parent.context).inflate(R.layout.kunstwerk_tonen,parent,false)
         return ViewHolder(v)
     }
 

@@ -18,9 +18,9 @@
             android:icon="@drawable/ic_baseline_assignment_24"
             android:title="@string/Tijdelijk_Schilderij" />
     <item
-        android:id="@+id/nav_settings"
+        android:id="@+id/nav_Overons"
         android:icon="@drawable/ic_baseline_settings_24"
-        android:title="@string/systeemvoorkeuren" />
+        android:title="@string/over_ons" />
     </group>
 
     <item android:title="@string/profiel">
