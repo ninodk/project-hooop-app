@@ -29,7 +29,8 @@ abstract class HoopDatabase : RoomDatabase() {
                         "kunstwerken_database"
                     )
                             //zorgt ervoor dat als je nieuwe update hebt dat je niet alle data kwijt zijt
-                        .fallbackToDestructiveMigration().build()
+                        .fallbackToDestructiveMigration()
+                        .build()
                     INSTANCE = instance
                 }
 

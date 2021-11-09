@@ -1,0 +1,42 @@
+package com.example.devops_project_android_2122_h2_android.ui.kunstwerkToevoegen
+
+import android.app.Application
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.LiveData
+import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.viewModelScope
+import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
+import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
+import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
+import kotlinx.coroutines.launch
+
+class KunstwerkToevoegenViewModel(val database: HoopDatabaseDAO, application: Application): AndroidViewModel(application) {
+    private val _saveEvent = MutableLiveData<Boolean>()
+    val saveEvent: LiveData<Boolean>
+        get() = _saveEvent
+
+    init {
+        _saveEvent.value = false
+    }
+
+    fun saveJokeClick(){
+        _saveEvent.value = true
+    }
+
+    fun saveEventDone(){
+        _saveEvent.value = false
+    }
+
+    fun saveJoke(newKunstwerk : String){
+        viewModelScope.launch{
+            val kunstwerk = KunstwerkData()
+            kunstwerk.titelKunstwerk = newKunstwerk
+            saveKunstwerkToDatabase(kunstwerk)
+        }
+    }
+
+    //suspend methods
+    suspend fun saveKunstwerkToDatabase(newKunstwerk: KunstwerkData){
+        database.insert(newKunstwerk)
+    }
+}

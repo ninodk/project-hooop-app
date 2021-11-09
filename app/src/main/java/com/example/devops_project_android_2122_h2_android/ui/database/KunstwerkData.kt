@@ -10,7 +10,7 @@ data class KunstwerkData(
     var kunstwerkId: Long = 0L,
 
     @ColumnInfo(name = "kunstwerk_titel")
-    var titelKunstwerk: String = "POP",
+    var titelKunstwerk: String = "",
 
     @ColumnInfo(name = "kunstwerk_prijs")
     var prijs: Int = -1

@@ -4,6 +4,7 @@ plugins {
     id("androidx.navigation.safeargs.kotlin")
 
 }
+apply plugin: 'kotlin-kapt'
 
 android {
     compileSdk 31
@@ -14,8 +15,9 @@ android {
         targetSdk 31
         versionCode 1
         versionName "1.0"
-
+        manifestPlaceholders = [auth0Domain: "dev-18w6525q.us.auth0.com", auth0Scheme: "demo"]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+        multiDexEnabled true
     }
 //    buildFeatures {
 //        dataBinding true
@@ -71,9 +73,10 @@ dependencies {
     // Nodig voor Database
     implementation "androidx.room:room-ktx:2.3.0"
     implementation "androidx.room:room-runtime:2.3.0"
+    testImplementation "androidx.room:room-testing:2.2.6"
+    kapt "androidx.room:room-compiler:2.3.0"
 
 
-
-
-
+    //Auth0
+    implementation 'com.auth0.android:auth0:2.+'
 }

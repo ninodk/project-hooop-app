@@ -6,6 +6,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
 import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.After
 import org.junit.Before
@@ -46,11 +47,11 @@ class KunstwerkDatabaseTest {
 
     @Test
     @Throws(Exception::class)
-    fun insertAndGetNight() {
-        val night = KunstwerkData()
-        hooopDao.insert(night)
-        val kunstwerk = hooopDao.get(0)
-        assertEquals(kunstwerk.prijs, -1)
+    fun insertAndGetNight() = runBlocking {
+        val kunstwerk = KunstwerkData()
+        hooopDao.insert(kunstwerk)
+        val getKunstwerk = hooopDao.get(1)
+        assertEquals(getKunstwerk.prijs, -1)
     }
 }
 
