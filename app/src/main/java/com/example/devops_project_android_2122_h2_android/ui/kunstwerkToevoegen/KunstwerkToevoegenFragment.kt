@@ -6,6 +6,7 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.findNavController
 import com.example.devops_project_android_2122_h2_android.R
@@ -48,14 +49,14 @@ class KunstwerkToevoegenFragment : Fragment() {
         //Meaning: no more resets or whatsoever
         binding.setLifecycleOwner (this)
 
-//        viewModel.saveEvent.observe(viewLifecycleOwner, Observer {
-//                saveEvent -> if(saveEvent){
-//            viewModel.saveJoke(binding.editTextTextPersonName.text.toString())
-//            //navigate back to the joke screen
-//            //view?.findNavController()?.navigate(AddJokeFragmentDirections.actionAddJokeFragmentToJokeFragment())
-//            viewModel.saveEventDone()
-//        }
-//        })
+        viewModel.saveEvent.observe(viewLifecycleOwner, Observer {
+                saveEvent -> if(saveEvent){
+            viewModel.saveJoke(binding.editTextTextPersonName.text.toString())
+            //navigate back to the joke screen
+            //view?.findNavController()?.navigate(AddJokeFragmentDirections.actionAddJokeFragmentToJokeFragment())
+            viewModel.saveEventDone()
+        }
+        })
 
 
         return binding.root

@@ -11,11 +11,11 @@ android {
 
     defaultConfig {
         applicationId "com.example.devops_project_android_2122_h2_android"
-        minSdk 21
+        minSdk 23
         targetSdk 31
         versionCode 1
         versionName "1.0"
-        manifestPlaceholders = [auth0Domain: "dev-18w6525q.us.auth0.com", auth0Scheme: "demo"]
+        manifestPlaceholders = [auth0Domain: "dev-1yjp-jfg.us.auth0.com", auth0Scheme: "demo"]
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         multiDexEnabled true
     }
@@ -69,6 +69,9 @@ dependencies {
     implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
 //    implementation "org.jetbrains.kotlin:kotlin-stdlib-jdk7:1.8"
 
+    //Timber les 5 denkik
+    implementation 'com.jakewharton.timber:timber:5.0.1'
+
     // Kotlin Extensions and Coroutines support for Room
     // Nodig voor Database
     implementation "androidx.room:room-ktx:2.3.0"
@@ -77,6 +80,7 @@ dependencies {
     kapt "androidx.room:room-compiler:2.3.0"
 
 
-    //Auth0
+    //Auth0 + crypto security
     implementation 'com.auth0.android:auth0:2.+'
+    implementation 'androidx.security:security-crypto-ktx:1.1.0-alpha02'
 }

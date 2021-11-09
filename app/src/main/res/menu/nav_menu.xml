@@ -18,6 +18,10 @@
             android:id="@+id/nav_schilderij_item"
             android:icon="@drawable/ic_baseline_assignment_24"
             android:title="@string/Tijdelijk_Schilderij" />
+        <item
+            android:id="@+id/nav_kunstwerk_toevoegen"
+            android:icon="@drawable/ic_baseline_web_24"
+            android:title="@string/kunstwerk_toevoegen" />
 
     <item
         android:id="@+id/nav_Overons"
@@ -43,10 +47,6 @@
                 android:id="@+id/nav_share"
                 android:icon="@drawable/ic_baseline_share_24"
                 android:title="@string/share" />
-            <item
-                android:id="@+id/nav_rate_us"
-                android:icon="@drawable/ic_baseline_web_24"
-                android:title="@string/bekijk_onze_website" />
         </group>
         </menu>
     </item>

@@ -14,6 +14,7 @@ import com.example.devops_project_android_2122_h2_android.ui.overons.OverOns_Fra
 
 import com.example.devops_project_android_2122_h2_android.ui.fragments.KunstwerkFragment
 import com.example.devops_project_android_2122_h2_android.ui.kunstwerkToevoegen.KunstwerkToevoegenFragment
+import com.example.devops_project_android_2122_h2_android.ui.login.LoginFragment
 //import com.example.devops_project_android_2122_h2_android.ui.fragments.schilderijen_toon
 import com.google.android.material.navigation.NavigationView
 
@@ -45,8 +46,8 @@ class MainActivity : AppCompatActivity() {
                 R.id.nav_home-> replaceFragment(HomeFragment(),it.title.toString())
                 R.id.nav_schilderij-> replaceFragment(KunstwerkFragment(),it.title.toString())
                 R.id.nav_schilderij_item-> replaceFragment(Product_Item_Fragment(),it.title.toString())
-                R.id.nav_login-> Toast.makeText(applicationContext,"Clicked Login",Toast.LENGTH_SHORT).show()
-                R.id.nav_rate_us-> replaceFragment(KunstwerkToevoegenFragment(),it.title.toString())
+                R.id.nav_login-> replaceFragment(LoginFragment(),it.title.toString())
+                R.id.nav_kunstwerk_toevoegen-> replaceFragment(KunstwerkToevoegenFragment(),it.title.toString())
                 R.id.nav_Overons-> replaceFragment(OverOns_Fragment(),it.title.toString())
                 R.id.nav_share-> Toast.makeText(applicationContext,"Clicked Share",Toast.LENGTH_SHORT).show()
             }
