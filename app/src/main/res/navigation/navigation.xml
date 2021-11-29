@@ -11,6 +11,15 @@
         <action
             android:id="@+id/action_homeFragment_to_kunstwerkFragment2"
             app:destination="@id/kunstwerkFragment2" />
+        <action
+            android:id="@+id/action_homeFragment_to_LoginFragment"
+            app:destination="@id/LoginFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_kunstwerkToevoegenFragment"
+            app:destination="@id/kunstwerkToevoegenFragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_product_Item_Fragment"
+            app:destination="@id/product_Item_Fragment" />
     </fragment>
     <fragment
         android:id="@+id/kunstwerkFragment2"
@@ -20,4 +29,40 @@
             android:id="@+id/action_kunstwerkFragment2_to_homeFragment"
             app:destination="@id/homeFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/LoginFragment"
+        android:name="com.example.devops_project_android_2122_h2_android.ui.login.LoginFragment"
+        android:label="LoginFragment" >
+        <action
+            android:id="@+id/action_LoginFragment_to_kunstwerkToevoegenFragment"
+            app:destination="@id/kunstwerkToevoegenFragment" />
+        <action
+            android:id="@+id/action_LoginFragment_to_kunstwerkFragment2"
+            app:destination="@id/kunstwerkFragment2" />
+        <action
+            android:id="@+id/action_LoginFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
+    </fragment>
+    <fragment
+        android:id="@+id/kunstwerkToevoegenFragment"
+        android:name="com.example.devops_project_android_2122_h2_android.ui.kunstwerkToevoegen.KunstwerkToevoegenFragment"
+        android:label="KunstwerkToevoegenFragment" >
+        <action
+            android:id="@+id/action_kunstwerkToevoegenFragment_to_LoginFragment"
+            app:destination="@id/LoginFragment" />
+        <action
+            android:id="@+id/action_kunstwerkToevoegenFragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
+        <action
+            android:id="@+id/action_kunstwerkToevoegenFragment_to_kunstwerkFragment2"
+            app:destination="@id/kunstwerkFragment2" />
+    </fragment>
+    <fragment
+        android:id="@+id/overOns_Fragment"
+        android:name="com.example.devops_project_android_2122_h2_android.ui.overons.OverOns_Fragment"
+        android:label="OverOns_Fragment" />
+    <fragment
+        android:id="@+id/product_Item_Fragment"
+        android:name="com.example.devops_project_android_2122_h2_android.ui.kunstwerkItem.Product_Item_Fragment"
+        android:label="Product_Item_Fragment" />
 </navigation>

@@ -25,7 +25,7 @@
     <!-- TODO: Remove or change this placeholder text -->
     <string name="hello_blank_fragment">Hello blank fragment</string>
     <string name="home">Home</string>
-    <string name="schilderijen">Schilderijen</string>
+    <string name="schilderijen">Kunstwerken</string>
     <string name="systeemvoorkeuren">Systeemvoorkeuren</string>
     <string name="profiel">Profiel</string>
     <string name="login">Login</string>
@@ -34,7 +34,7 @@
     <string name="bekijk_onze_website">Bekijk Onze Website</string>
     <string name="john">John</string>
     <string name="johnchow23_hotmail_com">johnchow23@hotmail.com</string>
-    <string name="Tijdelijk_Schilderij">Tijdelijk Schilderij</string>
+    <string name="Tijdelijk_Schilderij">Tijdelijk Kunstwerk</string>
     <string name="over_hooop">Over HOOOP</string>
     <string name="filosofie_en_historiek">FILOSOFIE EN HISTORIEK</string>
     <string name="tafelmaker_jean_marie_waelkens_is_al_jaren_gepassioneerd_door_het_ontwerpen_en_cre_ren_van_ambachtelijke_tafels_stoelen_en_banken_op_maat">Tafelmaker Jean-Marie Waelkens is al jaren gepassioneerd door het ontwerpen en creëren van ambachtelijke tafels, stoelen en banken op maat.</string>
@@ -57,5 +57,15 @@
     <string name="jean_marie">Jean Marie</string>
     <string name="kunstwerk_toevoegen">kunstwerk_toevoegen</string>
     <string name="categorie_n">Categorieën</string>
+    <string name="hooop_gallery">Hooop Gallery</string>
+    <string name="hooop_staat_voor_dromen_hopen_en_geloven">Hooop staat voor drOmen-hOpen en gelOven.</string>
+    <string name="jean_marie_waelkens_werkt_dagelijks_met_hout_als_ambachtelijke_tafelbouwer_hij_maakt_tafels_op_maat_en_volgens_de_smaak_van_de_klant_s_avonds_stopt_hij_in_een_imaginaire_wereld_waarin_hij_houten_poppen_en_beelden_draait_hij_noemt_ze_hooop_poppen_zijn_visionaire_manier_van_kijken_naar_hout_maakt_van_hem_een_houtlezer_net_zoals_hij_voor_zichzelf_een_ontsnapping_maakt_uit_het_dagdagelijkse_wil_hij_ook_voor_anderen_een_inspirerende_wereld_cre_ren_hij_wil_iedereen_helpen_geloven_dat_dromen_re_ler_zijn_dan_de_beperking_van_de_dagelijkse_realiteit">Jean-Marie Waelkens werkt dagelijks met hout, als ambachtelijke tafelbouwer. Hij maakt tafels op maat en volgens de smaak van de klant. ’s Avonds stopt hij in een imaginaire wereld , waarin hij houten poppen en -beelden draait. Hij noemt ze hooop-poppen. Zijn visionaire manier van kijken naar hout maakt van hem een houtlezer . Net zoals hij voor zichzelf , een ontsnapping maakt uit het dagdagelijkse, wil hij ook voor anderen een inspirerende wereld creëren. Hij wil iedereen helpen gelOven dat drOmen reëler zijn dan de beperking van de dagelijkse realiteit.</string>
+    <string name="jean_marie_is_ook_bekend_uit_het_tv1_programma_vive_le_v_lo_hij_schonk_hen_12_keer_een_kunstig_en_origineel_gemaakte_tourtafel_waar_het_programma_aan_werd_gemaakt_bij_de_veiling_van_zo_een_tafel_in_2011_werd_227_599_opgehaald_die_integraal_naar_de_make_a_wish_foundation_ging_ook_dat_is_helpen_dromen_en_geloven">Jean-Marie is ook bekend uit het TV1 programma “Vive Le Vélo”. Hij schonk hen 12 keer een kunstig en origineel gemaakte tourtafel waar het programma aan werd gemaakt. Bij de veiling van zo een tafel in 2011 werd 227.599,-€ opgehaald die integraal naar de Make a Wish foundation ging. Ook dat is helpen drOmen en gelOven.</string>
+    <string name="sint_laurentiusstraat_87_9700_oudenaarde">Sint-Laurentiusstraat 87, 9700 Oudenaarde</string>
+    <string name="neem_contact_met_ons_op_als_u_vragen_heeft">Neem Contact met ons op als u vragen heeft</string>
+    <string name="adres_sint_laurentiusstraat_87_9700_oudenaarde">Adres: Sint-Laurentiusstraat 87, 9700 Oudenaarde</string>
+    <string name="email_info_tafels_tables_com">Email: info@tafels-tables.com</string>
+    <string name="logout">Logout</string>
+    <string name="logged_in">Logged in</string>
 
 </resources>

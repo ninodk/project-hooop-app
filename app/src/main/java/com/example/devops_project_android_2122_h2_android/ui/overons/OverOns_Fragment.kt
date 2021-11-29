@@ -1,18 +1,20 @@
 package com.example.devops_project_android_2122_h2_android.ui.overons
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
+import androidx.fragment.app.FragmentActivity
 import com.example.devops_project_android_2122_h2_android.R
 import com.example.devops_project_android_2122_h2_android.databinding.FragmentOverOnsBinding
 
 class OverOns_Fragment : Fragment() {
     private lateinit var binding: FragmentOverOnsBinding
 
-
+    @SuppressLint("UseRequireInsteadOfGet")
     override fun onCreateView(
         inflater: LayoutInflater, container: ViewGroup?,
         savedInstanceState: Bundle?
@@ -23,7 +25,12 @@ class OverOns_Fragment : Fragment() {
             container,
             false
         )
-        // Get the viewmodel
+
+        val fm = getActivity()!!.getSupportFragmentManager()
+        binding.telefoonIcon.setOnClickListener{
+            var dialog = DialoogVensterFragment()
+            dialog.show(fm,"custom Dialog")
+        }
 
 
         // Specify the current activity as the lifecycle owner of the binding. This is used so that
@@ -31,6 +38,14 @@ class OverOns_Fragment : Fragment() {
         binding.setLifecycleOwner(this)
         return binding.root
 
+
+
+    }
+
+    private fun setOnClickListeners() {
+//        binding.Categorie1.setOnClickListener(
+//                Navigation.createNavigateOnClickListener(R.id.action_homeFragment_to_kunstwerkFragment2)
+//        )
     }
 
 

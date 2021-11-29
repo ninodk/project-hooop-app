@@ -1,14 +1,14 @@
 package com.example.devops_project_android_2122_h2_android.ui.kunstwerkToevoegen
 
 import android.os.Bundle
-import androidx.fragment.app.Fragment
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
+import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
-import androidx.navigation.findNavController
+import androidx.navigation.Navigation
 import com.example.devops_project_android_2122_h2_android.R
 import com.example.devops_project_android_2122_h2_android.databinding.FragmentKunstwerkToevoegenBinding
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
@@ -49,6 +49,7 @@ class KunstwerkToevoegenFragment : Fragment() {
         //Meaning: no more resets or whatsoever
         binding.setLifecycleOwner (this)
 
+        setOnClickListeners()
         viewModel.saveEvent.observe(viewLifecycleOwner, Observer {
                 saveEvent -> if(saveEvent){
             viewModel.saveJoke(binding.editTextTextPersonName.text.toString())
@@ -60,6 +61,20 @@ class KunstwerkToevoegenFragment : Fragment() {
 
 
         return binding.root
+
+    }
+
+    private fun setOnClickListeners() {
+
+        binding.menuNav5.setOnClickListener(
+                Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_LoginFragment)
+        )
+        binding.menuNav1.setOnClickListener(
+                Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_homeFragment)
+        )
+        binding.menuNavMidden.setOnClickListener(
+                Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_kunstwerkFragment2)
+        )
 
     }
 }

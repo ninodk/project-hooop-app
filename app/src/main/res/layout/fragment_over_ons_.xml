@@ -20,7 +20,7 @@
             android:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar">
 
             <com.google.android.material.appbar.CollapsingToolbarLayout
-                android:id="@+id/collapsing_toolbar"
+                android:id="@+id/fotoBoven"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:fitsSystemWindows="true"
@@ -73,7 +73,8 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginBottom="@dimen/spacing_medium"
-                    android:text="Hooop Poppen"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="@string/hooop_gallery"
                     android:textAppearance="@style/TextAppearance.AppCompat.Headline"
                     android:textColor="@android:color/black"
                     android:textStyle="bold" />
@@ -94,25 +95,39 @@
                         android:id="@+id/date"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
+                        android:fontFamily="@font/poppins"
                         android:text="02/11/2021"
                         android:textAppearance="@style/TextAppearance.AppCompat.Caption"
                         android:textColor="@color/grey_60" />
                 </LinearLayout>
 
+                <TextView
+                    android:id="@+id/Tussentitel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/poppins_semibold"
+                    android:text="@string/hooop_staat_voor_dromen_hopen_en_geloven"
+                    android:textAppearance="@style/TextAppearance.AppCompat.Subhead"
+                    android:textColor="@color/grey_80"
+                    android:textSize="16sp" />
 
                 <TextView
                     android:id="@+id/content"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/tafelmaker_jean_marie_waelkens_is_al_jaren_gepassioneerd_door_het_ontwerpen_en_cre_ren_van_ambachtelijke_tafels_stoelen_en_banken_op_maat"
+                    android:fontFamily="@font/poppins"
+                    android:text="@string/jean_marie_waelkens_werkt_dagelijks_met_hout_als_ambachtelijke_tafelbouwer_hij_maakt_tafels_op_maat_en_volgens_de_smaak_van_de_klant_s_avonds_stopt_hij_in_een_imaginaire_wereld_waarin_hij_houten_poppen_en_beelden_draait_hij_noemt_ze_hooop_poppen_zijn_visionaire_manier_van_kijken_naar_hout_maakt_van_hem_een_houtlezer_net_zoals_hij_voor_zichzelf_een_ontsnapping_maakt_uit_het_dagdagelijkse_wil_hij_ook_voor_anderen_een_inspirerende_wereld_cre_ren_hij_wil_iedereen_helpen_geloven_dat_dromen_re_ler_zijn_dan_de_beperking_van_de_dagelijkse_realiteit"
                     android:textAppearance="@style/TextAppearance.AppCompat.Subhead"
-                    android:textColor="@color/grey_80" />
+                    android:textColor="@color/grey_80"
+                    android:layout_marginBottom="8dp"/>
 
                 <TextView
                     android:id="@+id/content2"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/hij_ontwerpt_zijn_meubels_met_respect_voor_authentieke_natuurlijke_materialen_en_met_liefde_voor_het_eindproduct_zijn_creaties_zijn_dan_ook_stuk_voor_stuk_meubels_met_een_ziel_die_een_grote_warmte_en_klasse_uitstralen"
+                    android:fontFamily="@font/poppins"
+                    android:text="@string/jean_marie_is_ook_bekend_uit_het_tv1_programma_vive_le_v_lo_hij_schonk_hen_12_keer_een_kunstig_en_origineel_gemaakte_tourtafel_waar_het_programma_aan_werd_gemaakt_bij_de_veiling_van_zo_een_tafel_in_2011_werd_227_599_opgehaald_die_integraal_naar_de_make_a_wish_foundation_ging_ook_dat_is_helpen_dromen_en_geloven"
                     android:textAppearance="@style/TextAppearance.AppCompat.Subhead"
                     android:textColor="@color/grey_80" />
 
@@ -121,7 +136,7 @@
         </androidx.core.widget.NestedScrollView>
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
-            android:id="@+id/fab"
+            android:id="@+id/telefoonIcon"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_margin="@dimen/spacing_mlarge"
@@ -130,7 +145,10 @@
             app:fabSize="normal"
             app:layout_anchor="@id/bovenBar"
             app:layout_anchorGravity="bottom|right|end"
-            app:srcCompat="@drawable/ic_baseline_bookmark_24" />
+            app:srcCompat="@drawable/ic_baseline_phone_24" />
+
+        <!--        Uitklapbare Button-->
+
 
     </androidx.coordinatorlayout.widget.CoordinatorLayout>
 </layout>

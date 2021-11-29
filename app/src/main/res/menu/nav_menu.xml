@@ -6,12 +6,12 @@
     <group android:checkableBehavior="single">
 
     <item
-        android:id="@+id/nav_home"
+        android:id="@+id/homeFragment"
         android:icon="@drawable/ic_baseline_home_24"
         android:title="@string/home" />
 
     <item
-        android:id="@+id/nav_schilderij"
+        android:id="@+id/kunstwerkFragment2"
         android:icon="@drawable/ic_baseline_assignment_24"
         android:title="@string/schilderijen" />
         <item
@@ -19,12 +19,12 @@
             android:icon="@drawable/ic_baseline_assignment_24"
             android:title="@string/Tijdelijk_Schilderij" />
         <item
-            android:id="@+id/nav_kunstwerk_toevoegen"
+            android:id="@+id/kunstwerkToevoegenFragment"
             android:icon="@drawable/ic_baseline_web_24"
             android:title="@string/kunstwerk_toevoegen" />
 
     <item
-        android:id="@+id/nav_Overons"
+        android:id="@+id/overOns_Fragment"
         android:icon="@drawable/ic_baseline_settings_24"
         android:title="@string/over_ons" />
     </group>
@@ -33,7 +33,7 @@
         <menu>
             <group>
             <item
-                android:id="@+id/nav_login"
+                android:id="@+id/LoginFragment"
                 android:icon="@drawable/ic_baseline_login_24"
                 android:title="@string/login" />
         </group>
