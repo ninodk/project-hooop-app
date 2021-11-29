@@ -67,5 +67,10 @@
     <string name="email_info_tafels_tables_com">Email: info@tafels-tables.com</string>
     <string name="logout">Logout</string>
     <string name="logged_in">Logged in</string>
+    <string name="prijs">Prijs</string>
+    <string name="titel_kunstwerk">Titel Kunstwerk</string>
+    <string name="toevoegen">Toevoegen</string>
+    <string name="databse_legen">DATABASE LEGEN</string>
+
 
 </resources>

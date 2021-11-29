@@ -12,9 +12,11 @@ data class KunstwerkData(
     @ColumnInfo(name = "kunstwerk_titel")
     var titelKunstwerk: String = "",
 
+    @ColumnInfo(name = "kunstwerk_beschrijving")
+    var beschrijvingKunstwerk: String = "",
+
     @ColumnInfo(name = "kunstwerk_prijs")
     var prijs: Int = -1
 
 )
-
 

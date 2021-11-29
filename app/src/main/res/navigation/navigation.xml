@@ -23,11 +23,17 @@
     </fragment>
     <fragment
         android:id="@+id/kunstwerkFragment2"
-        android:name="com.example.devops_project_android_2122_h2_android.ui.fragments.KunstwerkFragment"
+        android:name="com.example.devops_project_android_2122_h2_android.ui.recycleView.KunstwerkFragment"
         android:label="KunstwerkFragment" >
         <action
             android:id="@+id/action_kunstwerkFragment2_to_homeFragment"
             app:destination="@id/homeFragment" />
+        <action
+            android:id="@+id/action_kunstwerkFragment2_to_kunstwerkToevoegenFragment"
+            app:destination="@id/kunstwerkToevoegenFragment" />
+        <action
+            android:id="@+id/action_kunstwerkFragment2_to_LoginFragment"
+            app:destination="@id/LoginFragment" />
     </fragment>
     <fragment
         android:id="@+id/LoginFragment"
@@ -60,7 +66,20 @@
     <fragment
         android:id="@+id/overOns_Fragment"
         android:name="com.example.devops_project_android_2122_h2_android.ui.overons.OverOns_Fragment"
-        android:label="OverOns_Fragment" />
+        android:label="OverOns_Fragment" >
+        <action
+            android:id="@+id/action_overOns_Fragment_to_homeFragment"
+            app:destination="@id/homeFragment" />
+        <action
+            android:id="@+id/action_overOns_Fragment_to_kunstwerkFragment2"
+            app:destination="@id/kunstwerkFragment2" />
+        <action
+            android:id="@+id/action_overOns_Fragment_to_kunstwerkToevoegenFragment"
+            app:destination="@id/kunstwerkToevoegenFragment" />
+        <action
+            android:id="@+id/action_overOns_Fragment_to_LoginFragment"
+            app:destination="@id/LoginFragment" />
+    </fragment>
     <fragment
         android:id="@+id/product_Item_Fragment"
         android:name="com.example.devops_project_android_2122_h2_android.ui.kunstwerkItem.Product_Item_Fragment"

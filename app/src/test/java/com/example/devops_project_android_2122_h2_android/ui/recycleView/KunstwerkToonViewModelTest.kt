@@ -1,8 +1,7 @@
-package com.example.devops_project_android_2122_h2_android.ui.fragments
+package com.example.devops_project_android_2122_h2_android.ui.recycleView
 
 import androidx.arch.core.executor.testing.InstantTaskExecutorRule
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import junit.framework.TestCase
 import org.hamcrest.CoreMatchers.`is`
 import org.hamcrest.MatcherAssert.assertThat
 import org.junit.Rule

@@ -1,0 +1,53 @@
+package com.example.devops_project_android_2122_h2_android.ui.recycleView
+
+import android.view.LayoutInflater
+import android.view.ViewGroup
+import androidx.recyclerview.widget.DiffUtil
+import androidx.recyclerview.widget.ListAdapter
+import androidx.recyclerview.widget.RecyclerView
+import com.example.devops_project_android_2122_h2_android.R
+import com.example.devops_project_android_2122_h2_android.databinding.ListItemKunstBinding
+import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
+
+
+class KunstwerkenRecycleViewAdapter : ListAdapter<KunstwerkData,
+        KunstwerkenRecycleViewAdapter.ViewHolder>(KunstwerkDiffCallback()){
+
+    override fun onBindViewHolder(holder: ViewHolder, position: Int) {
+        val item = getItem(position)
+        holder.bind(item)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
+        return ViewHolder.from(parent)
+    }
+
+    class ViewHolder private constructor(val binding: ListItemKunstBinding) :
+        RecyclerView.ViewHolder(binding.root) {
+
+        fun bind(item: KunstwerkData) {
+            binding.kunstwerk=item
+            binding.kunstTitel.text = item.titelKunstwerk
+            binding.kunstPrijs.setText(item.prijs.toString())
+            binding.qualityImage.setImageResource(R.drawable.logo)
+        }
+        companion object{
+            fun from (parent:ViewGroup):ViewHolder{
+                val layoutInflater = LayoutInflater.from(parent.context)
+                val binding = ListItemKunstBinding.inflate(layoutInflater, parent, false)
+                return ViewHolder(binding)
+            }
+        }
+    }
+}
+
+class KunstwerkDiffCallback: DiffUtil.ItemCallback<KunstwerkData>(){
+    override fun areItemsTheSame(oldItem: KunstwerkData, newItem: KunstwerkData): Boolean {
+        return oldItem.kunstwerkId == newItem.kunstwerkId
+    }
+
+    override fun areContentsTheSame(oldItem: KunstwerkData, newItem: KunstwerkData): Boolean {
+        return oldItem == newItem
+        //works perfectly because it's a dataclass.
+    }
+}

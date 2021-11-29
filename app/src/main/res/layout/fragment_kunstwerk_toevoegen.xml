@@ -7,6 +7,7 @@
             name="viewModel"
             type="com.example.devops_project_android_2122_h2_android.ui.kunstwerkToevoegen.KunstwerkToevoegenViewModel" />
     </data>
+
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent"
@@ -14,37 +15,85 @@
 
 
         <EditText
-            android:id="@+id/editTextTextPersonName"
-            android:layout_width="0dp"
+            android:id="@+id/prijsKunstwerk_editTextView"
+            android:layout_width="379dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp"
             android:ems="10"
-            android:hint="Write a joke here"
-            android:inputType="textPersonName"
+            android:hint="@string/prijs"
+            android:inputType="number"
+            android:minHeight="48dp"
             android:text=""
-            tools:text="A new joke is written here"
             app:layout_constraintBottom_toTopOf="@+id/save_button"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toTopOf="parent"
-            app:layout_constraintVertical_chainStyle="packed" />
+            app:layout_constraintTop_toBottomOf="@+id/titleKunstwerk_editTextView"
+            tools:text="Prijs" />
+
+        <EditText
+            android:id="@+id/titleKunstwerk_editTextView"
+            android:layout_width="379dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:ems="10"
+            android:hint="@string/titel_kunstwerk"
+            android:inputType="textPersonName"
+            android:minHeight="48dp"
+            android:text=""
+            app:layout_constraintBottom_toTopOf="@+id/prijsKunstwerk_editTextView"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/textView5"
+            app:layout_constraintVertical_chainStyle="spread"
+            tools:text="Titel Kunstwerk..." />
 
         <Button
             android:id="@+id/save_button"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
-            android:layout_marginTop="8dp"
             android:layout_marginEnd="16dp"
-            android:text="Save"
-            android:onClickListener="@{() -> viewModel.saveJokeClick()}"
-            app:layout_constraintBottom_toBottomOf="parent"
+            android:onClickListener="@{() -> viewModel.KunstwerkToevoegenClick()}"
+            android:text="@string/toevoegen"
+            app:layout_constraintBottom_toTopOf="@+id/button2"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintHorizontal_bias="0.5"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/editTextTextPersonName" />
+            app:layout_constraintTop_toBottomOf="@+id/prijsKunstwerk_editTextView" />
+
+        <Button
+            android:id="@+id/button2"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginEnd="16dp"
+            android:layout_marginBottom="16dp"
+            android:onClick="@{() -> viewModel.onClear()}"
+            android:text="@string/databse_legen"
+            app:layout_constraintBottom_toTopOf="@+id/navigation"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/save_button" />
+
+        <TextView
+            android:id="@+id/textView5"
+            style="@style/h1"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:layout_marginTop="16dp"
+            android:layout_marginEnd="16dp"
+            android:text="Kunstwerk toevoegen"
+            app:layout_constraintBottom_toTopOf="@+id/titleKunstwerk_editTextView"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 
         <com.google.android.material.bottomnavigation.BottomNavigationView
             android:id="@+id/navigation"

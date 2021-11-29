@@ -10,12 +10,18 @@ import androidx.room.Update
 interface HoopDatabaseDAO {
     //insert
     @Insert
-    suspend fun insert(kunstwerk: KunstwerkData)
+    suspend fun insert(
+        kunstwerk: KunstwerkData,
+        prijs:KunstwerkData
+    )
 
     //Update
     @Update
     suspend fun update(kunstwerk: KunstwerkData)
 
+    //Kunstwerk get Livedata
+    @Query("SELECT * FROM kunstwerk_table ORDER BY kunstwerkId DESC")
+    fun getAllKunstwerkLive(): LiveData<List<KunstwerkData>>
 
     //kunstwerk get met de id
     @Query("SELECT * from kunstwerk_table WHERE kunstwerkId = :key")

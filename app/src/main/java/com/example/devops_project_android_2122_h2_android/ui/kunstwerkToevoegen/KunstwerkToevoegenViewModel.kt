@@ -5,12 +5,15 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
-import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
 import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
 import kotlinx.coroutines.launch
 
-class KunstwerkToevoegenViewModel(val database: HoopDatabaseDAO, application: Application): AndroidViewModel(application) {
+class KunstwerkToevoegenViewModel(
+    val database: HoopDatabaseDAO,
+    application: Application): AndroidViewModel(application) {
+
+
     private val _saveEvent = MutableLiveData<Boolean>()
     val saveEvent: LiveData<Boolean>
         get() = _saveEvent
@@ -19,7 +22,23 @@ class KunstwerkToevoegenViewModel(val database: HoopDatabaseDAO, application: Ap
         _saveEvent.value = false
     }
 
-    fun saveJokeClick(){
+    /**
+     * If this is true, immediately `show()` a toast and call `doneShowingSnackbar()`.
+     */
+    private var _showSnackbarEvent = MutableLiveData<Boolean>()
+
+    val showSnackBarEvent: LiveData<Boolean>
+        get() = _showSnackbarEvent
+
+//    fun doneShowingSnackbar() {
+//        _showSnackbarEvent.value = false
+//    }
+
+    private suspend fun clear() {
+        database.clear()
+    }
+
+    fun KunstwerkToevoegenClick(){
         _saveEvent.value = true
     }
 
@@ -27,16 +46,28 @@ class KunstwerkToevoegenViewModel(val database: HoopDatabaseDAO, application: Ap
         _saveEvent.value = false
     }
 
-    fun saveJoke(newKunstwerk : String){
+    fun saveKunstwerk(newKunstwerk: String, newprijs: Int){
         viewModelScope.launch{
             val kunstwerk = KunstwerkData()
             kunstwerk.titelKunstwerk = newKunstwerk
-            saveKunstwerkToDatabase(kunstwerk)
+            kunstwerk.prijs = newprijs
+            saveKunstwerkToDatabase(kunstwerk,kunstwerk)
         }
     }
 
     //suspend methods
-    suspend fun saveKunstwerkToDatabase(newKunstwerk: KunstwerkData){
-        database.insert(newKunstwerk)
+    suspend fun saveKunstwerkToDatabase(newKunstwerk: KunstwerkData, prijs: KunstwerkData){
+        database.insert(newKunstwerk, prijs)
+    }
+
+    fun onClear() {
+        viewModelScope.launch {
+            // Clear the database table.
+            clear()
+
+        }
+
+        // Show a snackbar message, because it's friendly.
+//        _showSnackbarEvent.value = true
     }
 }

@@ -13,16 +13,6 @@ import com.example.devops_project_android_2122_h2_android.R
 import com.example.devops_project_android_2122_h2_android.databinding.FragmentKunstwerkToevoegenBinding
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
 
-// TODO: Rename parameter arguments, choose names that match
-// the fragment initialization parameters, e.g. ARG_ITEM_NUMBER
-private const val ARG_PARAM1 = "param1"
-private const val ARG_PARAM2 = "param2"
-
-/**
- * A simple [Fragment] subclass.
- * Use the [KunstwerkToevoegenFragment.newInstance] factory method to
- * create an instance of this fragment.
- */
 class KunstwerkToevoegenFragment : Fragment() {
     lateinit var binding : FragmentKunstwerkToevoegenBinding
     lateinit var viewModel : KunstwerkToevoegenViewModel
@@ -50,16 +40,17 @@ class KunstwerkToevoegenFragment : Fragment() {
         binding.setLifecycleOwner (this)
 
         setOnClickListeners()
-        viewModel.saveEvent.observe(viewLifecycleOwner, Observer {
-                saveEvent -> if(saveEvent){
-            viewModel.saveJoke(binding.editTextTextPersonName.text.toString())
-            //navigate back to the joke screen
-            //view?.findNavController()?.navigate(AddJokeFragmentDirections.actionAddJokeFragmentToJokeFragment())
-            viewModel.saveEventDone()
-        }
+        viewModel.saveEvent.observe(viewLifecycleOwner, Observer { saveEvent ->
+            if (saveEvent) {
+                viewModel.saveKunstwerk(
+                    binding.titleKunstwerkEditTextView.text.toString(),
+                    binding.prijsKunstwerkEditTextView.text.toString().toInt()
+                )
+                //navigate back to the joke screen
+                //view?.findNavController()?.navigate(AddJokeFragmentDirections.actionAddJokeFragmentToJokeFragment())
+                viewModel.saveEventDone()
+            }
         })
-
-
         return binding.root
 
     }
@@ -67,13 +58,13 @@ class KunstwerkToevoegenFragment : Fragment() {
     private fun setOnClickListeners() {
 
         binding.menuNav5.setOnClickListener(
-                Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_LoginFragment)
+            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_LoginFragment)
         )
         binding.menuNav1.setOnClickListener(
-                Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_homeFragment)
+            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_homeFragment)
         )
         binding.menuNavMidden.setOnClickListener(
-                Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_kunstwerkFragment2)
+            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_kunstwerkFragment2)
         )
 
     }

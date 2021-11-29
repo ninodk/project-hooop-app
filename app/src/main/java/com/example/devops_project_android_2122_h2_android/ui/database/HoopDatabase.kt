@@ -7,8 +7,9 @@ import androidx.room.RoomDatabase
 
 //als je andere databanken ebt zoals KunstwerkData dan moet je dat ook hier toevoegen
 //Elke keer als je de database verandert moet je ook de version veranderen
-@Database(entities = [KunstwerkData::class], version = 1, exportSchema = false)
+@Database(entities = [KunstwerkData::class], version = 2, exportSchema = false)
 abstract class HoopDatabase : RoomDatabase() {
+
     abstract val hoopDatabaseDAO: HoopDatabaseDAO
 
     companion object {
@@ -28,7 +29,7 @@ abstract class HoopDatabase : RoomDatabase() {
                         HoopDatabase::class.java,
                         "kunstwerken_database"
                     )
-                            //zorgt ervoor dat als je nieuwe update hebt dat je niet alle data kwijt zijt
+                        //zorgt ervoor dat als je nieuwe update hebt dat je niet alle data kwijt zijt
                         .fallbackToDestructiveMigration()
                         .build()
                     INSTANCE = instance
