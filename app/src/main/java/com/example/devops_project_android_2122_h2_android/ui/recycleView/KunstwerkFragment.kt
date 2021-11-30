@@ -4,11 +4,13 @@ import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Toast
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.Navigation
+import androidx.navigation.fragment.findNavController
 import com.example.devops_project_android_2122_h2_android.R
 import com.example.devops_project_android_2122_h2_android.databinding.FragmentHomeBinding
 import com.example.devops_project_android_2122_h2_android.databinding.FragmentRecycleviewBinding
@@ -41,9 +43,18 @@ class KunstwerkFragment : Fragment() {
         binding.lifecycleOwner = this
 
         setOnClickListeners()
+
         //filling the list: Kunstwerk adapter
-        val adapter = KunstwerkenRecycleViewAdapter()
+        val adapter = KunstwerkenRecycleViewAdapter(KunstwerkRecycleviewListener {
+            kunstwerkId ->  viewModel.onKunstwerkClicked(kunstwerkId)
+        })
         binding.schilderijenRecyclerView.adapter = adapter
+
+        viewModel.navigateToKunstwerk.observe(this, Observer { kunstwerk -> kunstwerk?.let {
+            this.findNavController().navigate(
+                KunstwerkFragmentDirections.actionKunstwerkFragment2ToProductItemFragment())
+            viewModel.onKunstwerkNavigated()
+        } })
 
         //watch the data:
         viewModel.kunstwerken.observe(viewLifecycleOwner, Observer{

@@ -9,11 +9,15 @@
         <variable
             name="kunstwerk"
             type="com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData" />
+            <variable
+                name="clickListener"
+                type="com.example.devops_project_android_2122_h2_android.ui.recycleView.KunstwerkRecycleviewListener" />
     </data>
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
-        android:layout_height="wrap_content">
+        android:layout_height="wrap_content"
+        android:onClick="@{() -> clickListener.onClick(kunstwerk)}">
 
         <ImageView
             android:id="@+id/quality_image"

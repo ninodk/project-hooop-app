@@ -10,12 +10,15 @@ import com.example.devops_project_android_2122_h2_android.databinding.ListItemKu
 import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
 
 
-class KunstwerkenRecycleViewAdapter : ListAdapter<KunstwerkData,
-        KunstwerkenRecycleViewAdapter.ViewHolder>(KunstwerkDiffCallback()){
+class KunstwerkenRecycleViewAdapter(val clickListener: KunstwerkRecycleviewListener) :
+    ListAdapter<KunstwerkData,
+            KunstwerkenRecycleViewAdapter.ViewHolder>(KunstwerkDiffCallback()) {
 
     override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-        val item = getItem(position)
-        holder.bind(item)
+//        val item = getItem(position)
+//        holder.bind(item)
+
+        holder.bind(getItem(position)!!, clickListener)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
@@ -25,11 +28,12 @@ class KunstwerkenRecycleViewAdapter : ListAdapter<KunstwerkData,
     class ViewHolder private constructor(val binding: ListItemKunstBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
-        fun bind(item: KunstwerkData) {
-            binding.kunstwerk=item
+        fun bind(item: KunstwerkData, clickListener: KunstwerkRecycleviewListener) {
+            binding.kunstwerk = item
             binding.kunstTitel.text = item.titelKunstwerk
             binding.kunstPrijs.setText(item.prijs.toString())
             binding.qualityImage.setImageResource(R.drawable.logo)
+            binding.clickListener = clickListener
         }
         companion object{
             fun from (parent:ViewGroup):ViewHolder{
@@ -41,7 +45,7 @@ class KunstwerkenRecycleViewAdapter : ListAdapter<KunstwerkData,
     }
 }
 
-class KunstwerkDiffCallback: DiffUtil.ItemCallback<KunstwerkData>(){
+class KunstwerkDiffCallback : DiffUtil.ItemCallback<KunstwerkData>() {
     override fun areItemsTheSame(oldItem: KunstwerkData, newItem: KunstwerkData): Boolean {
         return oldItem.kunstwerkId == newItem.kunstwerkId
     }
@@ -50,4 +54,8 @@ class KunstwerkDiffCallback: DiffUtil.ItemCallback<KunstwerkData>(){
         return oldItem == newItem
         //works perfectly because it's a dataclass.
     }
+}
+
+class KunstwerkRecycleviewListener(val clickListener: (kunstwerkId: Long) -> Unit) {
+    fun onClick(kunstwerk: KunstwerkData) = clickListener(kunstwerk.kunstwerkId)
 }

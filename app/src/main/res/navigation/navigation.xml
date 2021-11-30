@@ -34,6 +34,9 @@
         <action
             android:id="@+id/action_kunstwerkFragment2_to_LoginFragment"
             app:destination="@id/LoginFragment" />
+        <action
+            android:id="@+id/action_kunstwerkFragment2_to_product_Item_Fragment"
+            app:destination="@id/product_Item_Fragment" />
     </fragment>
     <fragment
         android:id="@+id/LoginFragment"
