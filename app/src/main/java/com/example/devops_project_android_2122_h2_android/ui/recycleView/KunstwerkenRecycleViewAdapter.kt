@@ -1,5 +1,7 @@
 package com.example.devops_project_android_2122_h2_android.ui.recycleView
 
+import android.annotation.SuppressLint
+import android.provider.Settings.Global.getString
 import android.view.LayoutInflater
 import android.view.ViewGroup
 import androidx.recyclerview.widget.DiffUtil
@@ -28,10 +30,12 @@ class KunstwerkenRecycleViewAdapter(val clickListener: KunstwerkRecycleviewListe
     class ViewHolder private constructor(val binding: ListItemKunstBinding) :
         RecyclerView.ViewHolder(binding.root) {
 
+        @SuppressLint("SetTextI18n")
         fun bind(item: KunstwerkData, clickListener: KunstwerkRecycleviewListener) {
             binding.kunstwerk = item
             binding.kunstTitel.text = item.titelKunstwerk
-            binding.kunstPrijs.setText(item.prijs.toString())
+//            binding.kunstPrijs.text = getString(R.string.euro, item.prijs.toString())
+            binding.kunstPrijs.setText("€" + item.prijs.toString())
             binding.qualityImage.setImageResource(R.drawable.logo)
             binding.clickListener = clickListener
         }

@@ -71,6 +71,7 @@
     <string name="titel_kunstwerk">Titel Kunstwerk</string>
     <string name="toevoegen">Toevoegen</string>
     <string name="databse_legen">DATABASE LEGEN</string>
+    <string name="euro">€ %s</string>
 
 
 </resources>

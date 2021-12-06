@@ -18,6 +18,7 @@
         <entry key="app/src/main/res/layout/fragment_about.xml" value="0.1" />
         <entry key="app/src/main/res/layout/fragment_custom_dialog.xml" value="0.19166666666666668" />
         <entry key="app/src/main/res/layout/fragment_home.xml" value="0.21041666666666667" />
+        <entry key="app/src/main/res/layout/fragment_kunstwerk_overview_from_a_p_i.xml" value="0.22135416666666666" />
         <entry key="app/src/main/res/layout/fragment_kunstwerk_toevoegen.xml" value="0.25" />
         <entry key="app/src/main/res/layout/fragment_login.xml" value="0.2078804347826087" />
         <entry key="app/src/main/res/layout/fragment_over_ons_.xml" value="0.21510416666666668" />
