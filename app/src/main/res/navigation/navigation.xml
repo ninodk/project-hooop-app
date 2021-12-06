@@ -20,6 +20,9 @@
         <action
             android:id="@+id/action_homeFragment_to_product_Item_Fragment"
             app:destination="@id/product_Item_Fragment" />
+        <action
+            android:id="@+id/action_homeFragment_to_kunstwerkOverviewFromAPIFragment"
+            app:destination="@id/kunstwerkOverviewFromAPIFragment" />
     </fragment>
     <fragment
         android:id="@+id/kunstwerkFragment2"
@@ -100,4 +103,8 @@
             android:id="@+id/action_product_Item_Fragment_to_LoginFragment"
             app:destination="@id/LoginFragment" />
     </fragment>
+    <fragment
+        android:id="@+id/kunstwerkOverviewFromAPIFragment"
+        android:name="com.example.devops_project_android_2122_h2_android.ui.kunstwerkAPI.KunstwerkOverviewFromAPIFragment"
+        android:label="KunstwerkOverviewFromAPIFragment" />
 </navigation>

@@ -34,7 +34,6 @@ class KunstwerkenRecycleViewAdapter(val clickListener: KunstwerkRecycleviewListe
         fun bind(item: KunstwerkData, clickListener: KunstwerkRecycleviewListener) {
             binding.kunstwerk = item
             binding.kunstTitel.text = item.titelKunstwerk
-//            binding.kunstPrijs.text = getString(R.string.euro, item.prijs.toString())
             binding.kunstPrijs.setText("€" + item.prijs.toString())
             binding.qualityImage.setImageResource(R.drawable.logo)
             binding.clickListener = clickListener

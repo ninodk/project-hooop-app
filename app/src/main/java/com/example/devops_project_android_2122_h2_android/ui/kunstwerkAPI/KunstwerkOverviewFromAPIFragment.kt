@@ -21,6 +21,7 @@ class KunstwerkOverviewFromAPIFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
+//        val binding : FragmentKunstwerkOverviewFromAPIBinding = DataBindingUtil.inflate(inflater, R.layout.fragment_kunstwerk_overview_from_a_p_i, container,false)
         val binding : FragmentKunstwerkOverviewFromAPIBinding = DataBindingUtil.inflate(inflater, R.layout.fragment_kunstwerk_overview_from_a_p_i, container,false)
         val viewModel = FromAPIViewModel()
 
