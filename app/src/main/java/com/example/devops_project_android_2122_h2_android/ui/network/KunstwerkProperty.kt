@@ -9,5 +9,6 @@ data class KunstwerkProperty(
     @Json(name = "img_src") val imgSrcUrl: String,
     val type: String,
     val price: Double){
+
     val foto = "https://emojipedia-us.s3.dualstack.us-west-1.amazonaws.com/thumbs/120/apple/285/grinning-face-with-big-eyes_1f603.png"
 }

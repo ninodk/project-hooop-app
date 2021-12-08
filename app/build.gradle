@@ -92,6 +92,8 @@ dependencies {
     implementation "com.squareup.moshi:moshi-kotlin:$version_moshi"
     implementation "com.jakewharton.retrofit:retrofit2-kotlin-coroutines-adapter:0.9.2"
     implementation "com.github.bumptech.glide:glide:4.8.0"
+    //logging for retrofit with OkHttp
+    implementation 'com.squareup.okhttp3:logging-interceptor:4.2.1'
 
 
 
