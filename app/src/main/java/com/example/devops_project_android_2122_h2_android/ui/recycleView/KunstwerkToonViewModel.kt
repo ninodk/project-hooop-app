@@ -4,16 +4,12 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
-import com.example.devops_project_android_2122_h2_android.ui.apiCommunication.HoopService
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
 import com.example.devops_project_android_2122_h2_android.ui.network.ArtworkApi
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
-import retrofit2.Callback
-import retrofit2.Response
-import java.lang.Exception
 
 class KunstwerkToonViewModel(
     val database : HoopDatabaseDAO,
@@ -24,6 +20,10 @@ class KunstwerkToonViewModel(
     //var kunstwerken = database.getArtworks()
     var kunstwerken = database.getAllKunstwerkLive()
     private val _response = MutableLiveData<String>()
+
+    // The external immutable LiveData for the response String
+    val response: LiveData<String>
+        get() = _response
     private var viewModelJob = Job()
 
     private val coroutineScope = CoroutineScope(viewModelJob + Dispatchers.Main)
@@ -31,12 +31,6 @@ class KunstwerkToonViewModel(
     private val _navigateToKunstwerkDetail = MutableLiveData<Long?>()
     val navigateToKunstwerk
         get() = _navigateToKunstwerkDetail
-
-
-    // The external immutable LiveData for the response String
-    val response: LiveData<String>
-        get() = _response
-
 
     init {
         getArtwork()
@@ -49,7 +43,6 @@ class KunstwerkToonViewModel(
     fun onKunstwerkNavigated() {
         _navigateToKunstwerkDetail.value = null
     }
-
 
 
     private fun getArtwork() {
