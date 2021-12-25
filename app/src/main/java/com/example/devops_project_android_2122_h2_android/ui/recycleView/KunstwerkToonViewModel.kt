@@ -43,7 +43,7 @@ class KunstwerkToonViewModel(
     fun onKunstwerkNavigated() {
         _navigateToKunstwerkDetail.value = null
     }
-
+    var listResult=null
 
     private fun getArtwork() {
         coroutineScope.launch {
@@ -51,6 +51,9 @@ class KunstwerkToonViewModel(
             try {
                 var listResult = getArtDeferred.await()
                 _response.value = "succes: ${listResult.totalAmount} Artwork retrievedNEW ${listResult.artworks.first().id}"
+                listResult.artworks.forEach {
+                       artworkX -> println(artworkX.name)
+                }
                // kunstwerken = database.getArtworks()
             }
             catch (e : Exception){
