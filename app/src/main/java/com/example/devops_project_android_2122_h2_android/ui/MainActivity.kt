@@ -11,6 +11,7 @@ import androidx.navigation.ui.NavigationUI
 import com.example.devops_project_android_2122_h2_android.R
 import com.google.android.material.navigation.NavigationView
 
+
 class MainActivity : AppCompatActivity() {
 
 
@@ -50,6 +51,7 @@ class MainActivity : AppCompatActivity() {
         toggle.syncState()
 
         supportActionBar?.setDisplayHomeAsUpEnabled(true)
+
 
 
     }
