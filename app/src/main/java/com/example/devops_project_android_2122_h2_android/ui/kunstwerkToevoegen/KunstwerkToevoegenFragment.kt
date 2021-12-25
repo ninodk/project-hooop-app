@@ -44,7 +44,7 @@ class KunstwerkToevoegenFragment : Fragment() {
             if (saveEvent) {
                 viewModel.saveKunstwerk(
                     binding.titleKunstwerkEditTextView.text.toString(),
-                    binding.prijsKunstwerkEditTextView.text.toString().toInt()
+                    binding.prijsKunstwerkEditTextView.text.toString().toDouble()
                 )
                 //navigate back to the joke screen
                 //view?.findNavController()?.navigate(AddJokeFragmentDirections.actionAddJokeFragmentToJokeFragment())

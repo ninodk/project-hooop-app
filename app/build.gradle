@@ -76,9 +76,10 @@ dependencies {
     // Nodig voor Database
     def roomVersion = "2.4.0-alpha03"
 
-    implementation 'androidx.room:room-runtime:2.4.0-alpha03'
-    implementation 'androidx.room:room-ktx:2.4.0-alpha03'
-    kapt 'androidx.room:room-compiler:2.4.0-alpha03'
+    kapt "androidx.room:room-compiler:2.4.0"
+    implementation 'androidx.room:room-common:2.4.0'
+    implementation 'androidx.room:room-ktx:2.4.0'
+    testImplementation "androidx.room:room-testing:2.4.0"
 
     //Auth0 + crypto security
     implementation 'com.auth0.android:auth0:2.+'

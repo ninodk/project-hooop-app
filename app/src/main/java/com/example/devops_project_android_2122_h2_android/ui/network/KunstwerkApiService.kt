@@ -9,7 +9,9 @@ import okhttp3.logging.HttpLoggingInterceptor
 import retrofit2.Call
 import retrofit2.Retrofit
 import retrofit2.converter.moshi.MoshiConverterFactory
+import retrofit2.http.Body
 import retrofit2.http.GET
+import retrofit2.http.POST
 
 private const val BASE_URL = "https://mars.udacity.com/"
 private val logger = HttpLoggingInterceptor().apply{level = HttpLoggingInterceptor.Level.BASIC}
@@ -29,12 +31,20 @@ private val retrofit = Retrofit.Builder()
     .build()
 
 interface KunstwerkApiService {
-    @GET("realestate")
-    fun getKunstwerk(): Deferred<List<KunstwerkProperty>>
+    //de value is je endpoint
+    @GET("kunstwerk")
+    fun getKunstwerk(): Deferred<ApiKunstwerkContainer>
+
+    //zo post je, nog niet uitgewerkt
+    @POST("bieding")
+    fun putBieding(@Body joke: ApiKunstwerk): Deferred<ApiKunstwerk>
 }
 
 object KunstwerkApi {
     val retrofitService: KunstwerkApiService by lazy {
         retrofit.create(KunstwerkApiService::class.java)
+    }
+    fun KunstwerkApiService.mockPutKunstwerk(kunstwerk: ApiKunstwerk):ApiKunstwerk{
+        return kunstwerk
     }
 }

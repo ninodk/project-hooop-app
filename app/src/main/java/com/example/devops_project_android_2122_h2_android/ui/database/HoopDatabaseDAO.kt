@@ -1,14 +1,21 @@
 package com.example.devops_project_android_2122_h2_android.ui.database
 
 import androidx.lifecycle.LiveData
-import androidx.room.Dao
-import androidx.room.Insert
-import androidx.room.Query
-import androidx.room.Update
+import androidx.room.*
 
 @Dao
 interface HoopDatabaseDAO {
+
+    //adding insert all with vararg
+    //replace strategy: upsert
+    @Insert(onConflict = OnConflictStrategy.REPLACE)
+    suspend fun insertAll(vararg kunstwerken : KunstwerkData)
+
     //insert
+    @Insert
+    suspend fun insertKunstwerk(
+        kunstwerk: KunstwerkData
+    )
     @Insert
     suspend fun insert(
         kunstwerk: KunstwerkData,

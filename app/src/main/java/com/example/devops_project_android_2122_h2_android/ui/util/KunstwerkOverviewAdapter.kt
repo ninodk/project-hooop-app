@@ -2,6 +2,7 @@ package com.example.devops_project_android_2122_h2_android.ui.kunstwerkAPI
 
 import android.view.View
 import android.widget.ImageView
+import android.widget.TextView
 import androidx.core.net.toUri
 import androidx.databinding.BindingAdapter
 import com.bumptech.glide.Glide
@@ -43,4 +44,18 @@ fun bindStatus(statusImageView: ImageView, status: KunstwerkApiStatus?) {
         }
     }
 }
+//
+//@BindingAdapter("jokePunchline")
+//fun TextView.bindPunchline(jokes: List<Joke>?){
+//    jokes?.let{
+//        text = jokes[0].punchline
+//    }
+//}
+//
+//@BindingAdapter("jokeSetup")
+//fun TextView.bindSetup(jokes: List<Joke>?){
+//    jokes?.let{
+//        text = jokes[0].jokeSetup
+//    }
+//}
 

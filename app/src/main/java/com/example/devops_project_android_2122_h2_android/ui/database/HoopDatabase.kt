@@ -7,7 +7,7 @@ import androidx.room.RoomDatabase
 
 //als je andere databanken ebt zoals KunstwerkData dan moet je dat ook hier toevoegen
 //Elke keer als je de database verandert moet je ook de version veranderen
-@Database(entities = [KunstwerkData::class], version = 2, exportSchema = false)
+@Database(entities = [KunstwerkData::class], version = 3, exportSchema = false)
 abstract class HoopDatabase : RoomDatabase() {
 
     abstract val hoopDatabaseDAO: HoopDatabaseDAO
