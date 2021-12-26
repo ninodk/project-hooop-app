@@ -1,7 +1,11 @@
 # {{devops-project-android-2122-h2-android}}
 ## Technologieën
-Gradle 4.1.1
-Kotlin 1.4.10
+Gradle: 4.1.1
+Kotlin: 1.3.72
+Moshi: 1.9.3
+Retrofit: 2.9.0
+Kotlin_coroutines: 1.3.7
+Glide: 4.8.0
 
 ## Used Technology
 > Fill in this information e.g. SQL Server, SQL Lite, NuGet pacetc.
