@@ -15,10 +15,6 @@
         android:icon="@drawable/ic_baseline_assignment_24"
         android:title="@string/schilderijen" />
         <item
-            android:id="@+id/nav_schilderij_item"
-            android:icon="@drawable/ic_baseline_assignment_24"
-            android:title="@string/Tijdelijk_Schilderij" />
-        <item
             android:id="@+id/kunstwerkToevoegenFragment"
             android:icon="@drawable/ic_baseline_web_24"
             android:title="@string/kunstwerk_toevoegen" />
