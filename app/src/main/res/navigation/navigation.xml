@@ -102,7 +102,7 @@
             app:destination="@id/LoginFragment" />
         <argument
             android:name="selectedArtwork"
-            app:argType="com.example.devops_project_android_2122_h2_android.ui.network.KunstwerkProperty"
+            app:argType="com.example.devops_project_android_2122_h2_android.ui.network.ArtworkProperty"
             />
     </fragment>
 </navigation>
