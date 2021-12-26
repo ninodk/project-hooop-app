@@ -11,20 +11,17 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
+enum class ArtworkApiStatus { LOADING, ERROR, DONE }
 
 class KunstwerkToonViewModel(
     val database : HoopDatabaseDAO,
     //val database: HoopService,
     application: Application
 ) : AndroidViewModel(application) {
-
-    //var kunstwerken = database.getArtworks()
-    var kunstwerken = database.getAllKunstwerkLive()
-
-    private val _status = MutableLiveData<String>()
+    private val _status = MutableLiveData<ArtworkApiStatus>()
 
     // The external immutable LiveData for the response String
-    val status: LiveData<String>
+    val status: LiveData<ArtworkApiStatus>
         get() = _status
 
     private val _artwork = MutableLiveData<List<ArtworkProperty>>()
@@ -55,13 +52,14 @@ class KunstwerkToonViewModel(
         coroutineScope.launch {
             var getPropertiesDeferred = ArtworkApi.retrofitService.getArtwork()
             try {
+                _status.value = ArtworkApiStatus.LOADING
+                //dit word gerunt op een thread door Retrofit
                 var listResult = getPropertiesDeferred.await()
-                if(listResult.size > 0){
-                    _artwork.value = listResult
-                }
-
+                _status.value = ArtworkApiStatus.DONE
+                _artwork.value = listResult
             } catch (t: Throwable) {
-                _status.value = "Failure: " + t.message
+                _status.value = ArtworkApiStatus.ERROR
+                _artwork.value = ArrayList()
             }
         }
     }
