@@ -1,6 +1,6 @@
 # {{devops-project-android-2122-h2-android}}
 ## Technologieën
-Gradle: 4.1.1
+Gradle: 7.0.2
 Kotlin: 1.3.72
 Moshi: 1.9.3
 Retrofit: 2.9.0
@@ -61,8 +61,8 @@ Hier kan er een kunstwerk worden toegevoegd, Hier is er de mogelijkheid om een k
 ## Members
 > Fill in this information
 - Groupmember 1 : {{JohnCheeKinChow}} - {{Chow}} - {{Chee Kin John}} 
-- Groupmember 2 : {{GitHub Username}} - {{Dorothee}} - {{Everaert}}
-- Groupmember 3 : {{GitHub Username}} - {{Nino}} - {{DeKerpel}}
-- Groupmember 4 : {{GitHub Username}} - {{Ruben}} - {{Heye}}
-- Groupmember 5 : {{GitHub Username}} - {{Mattheus}} - {{Firstname}}
-- Groupmember 6 : {{GitHub Username}} - {{Samy}} - {{Firstname}}
+- Groupmember 2 : {{dorotheeeveraert}} - {{Dorothee}} - {{Everaert}}
+- Groupmember 3 : {{ninodk}} - {{Nino}} - {{DeKerpel}}
+- Groupmember 4 : {{HeyeRuben}} - {{Ruben}} - {{Heye}}
+- Groupmember 5 : {{MatheusOliveira98}} - {{Mattheus}} - {{Firstname}}
+- Groupmember 6 : {{samya}} - {{Samy}} - {{Firstname}}
