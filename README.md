@@ -61,8 +61,8 @@ Hier kan er een kunstwerk worden toegevoegd, Hier is er de mogelijkheid om een k
 ## Members
 > Fill in this information
 - Groupmember 1 : {{JohnCheeKinChow}} - {{Chow}} - {{Chee Kin John}} 
-- Groupmember 2 : {{dorotheeeveraert}} - {{Dorothee}} - {{Everaert}}
-- Groupmember 3 : {{ninodk}} - {{Nino}} - {{DeKerpel}}
-- Groupmember 4 : {{HeyeRuben}} - {{Ruben}} - {{Heye}}
-- Groupmember 5 : {{MatheusOliveira98}} - {{Mattheus}} - {{Firstname}}
-- Groupmember 6 : {{samya}} - {{Samy}} - {{Firstname}}
+- Groupmember 2 : {{dorotheeeveraert}} - {{Everaert}} - {{Dorothee}}
+- Groupmember 3 : {{ninodk}} - {{De Kerpel}} - {{Nino}}
+- Groupmember 4 : {{HeyeRuben}} - {{Heye}} - {{Ruben}}
+- Groupmember 5 : {{MatheusOliveira98}} - {{Oliveira}} - {{Mattheus}}
+- Groupmember 6 : {{samya}} - {{Agnaou}} - {{Samy}}
