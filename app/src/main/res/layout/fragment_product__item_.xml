@@ -100,7 +100,7 @@
                             android:orientation="horizontal">
 
                             <LinearLayout
-                                android:layout_width="238dp"
+                                android:layout_width="211dp"
                                 android:layout_height="wrap_content"
                                 android:layout_margin="@dimen/spacing_large"
                                 android:orientation="vertical">
@@ -110,7 +110,7 @@
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
                                     android:fontFamily="@font/poppins_semibold"
-                                    android:text="@string/hoooppop"
+                                    android:text="@{viewModel.selectedArtwork.name}"
                                     android:textAppearance="@style/TextAppearance.AppCompat.Large"
                                     android:textColor="@color/grey_90" />
 
@@ -119,22 +119,37 @@
                                     android:layout_height="wrap_content"
                                     android:layout_marginTop="@dimen/spacing_medium"
                                     android:fontFamily="@font/poppins"
-                                    android:text="@string/jean_marie_waelkens"
+                                    android:text="@{viewModel.selectedArtwork.categoryNaam}"
                                     android:textAppearance="@style/TextAppearance.AppCompat.Small"
                                     android:textColor="@color/grey_60" />
 
 
                             </LinearLayout>
 
-                            <TextView
-                                android:id="@+id/kunstwerkItemPrijs"
-                                android:layout_width="112dp"
-                                android:layout_height="74dp"
-                                android:fontFamily="@font/poppins_semibold"
-                                android:text="@{String.valueOf(viewModel.selectedArtwork.price)}"
-                                android:layout_marginTop="@dimen/H3"
-                                android:textAppearance="@style/TextAppearance.AppCompat.Large"
-                                android:textColor="@color/grey_90" />
+                            <LinearLayout
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_margin="@dimen/spacing_large"
+                                android:orientation="vertical">
+<!--                                <TextView-->
+<!--                                    android:layout_width="wrap_content"-->
+<!--                                    android:layout_height="wrap_content"-->
+<!--                                    android:text="@{String.valueOf(viewModel.selectedArtwork.eindDatum)}"/>-->
+
+                                <TextView
+                                    android:id="@+id/kunstwerkItemPrijs"
+                                    android:layout_width="142dp"
+                                    android:layout_height="74dp"
+                                    android:layout_marginTop="@dimen/H3"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:text="@{viewModel.selectedArtwork.prijs}"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                                    android:textColor="@color/grey_90" />
+
+                            </LinearLayout>
+
+
+
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 
@@ -167,7 +182,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="@dimen/spacing_medium"
-                                android:text="@string/deze_pop_is_de_allereerste_uit_de_collectie"
+                                android:text="@{viewModel.selectedArtwork.description}"
                                 android:textAppearance="@style/TextAppearance.AppCompat.Small"
                                 android:textColor="@color/grey_60" />
 
@@ -178,7 +193,38 @@
                     <View
                         android:layout_width="0dp"
                         android:layout_height="@dimen/spacing_middle" />
+                    <androidx.cardview.widget.CardView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:cardBackgroundColor="@android:color/white"
+                        app:cardCornerRadius="0dp"
+                        app:cardElevation="2dp">
 
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_margin="@dimen/spacing_large"
+                            android:orientation="vertical">
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:fontFamily="@font/poppins_semibold"
+                                android:text="@string/collectie"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                                android:textColor="@color/grey_90" />
+
+                            <TextView
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginTop="@dimen/spacing_medium"
+                                android:text="@{viewModel.selectedArtwork.collectieName}"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                android:textColor="@color/grey_60" />
+
+
+                        </LinearLayout>
+                    </androidx.cardview.widget.CardView>
 
                     <View
                         android:layout_width="0dp"

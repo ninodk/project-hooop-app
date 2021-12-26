@@ -83,6 +83,8 @@
     <string name="paypal">PayPal</string>
     <string name="bestel_nu">Bestel nu</string>
     <string name="checkout">Checkout</string>
+    <string name="display_price">€%,0f</string>
+    <string name="collectie">Collectie</string>
 
 
 </resources>

@@ -5,6 +5,7 @@ import android.os.Parcelable
 import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
 import com.squareup.moshi.Json
 import kotlinx.android.parcel.Parcelize
+import java.util.*
 
 @Parcelize
 data class ArtworkProperty(
@@ -25,7 +26,9 @@ data class ArtworkProperty(
     @Json(name = "categoryNaam")
     var categoryNaam: String?,
     @Json(name = "price")
-    var price: Double): Parcelable
+    var price: Double): Parcelable{
+        var prijs :String = "€$price"
+    }
 
 //    :Parcelable {
 //    constructor(parcel: Parcel) : this(
