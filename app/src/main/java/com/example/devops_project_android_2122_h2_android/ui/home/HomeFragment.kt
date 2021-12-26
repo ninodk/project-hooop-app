@@ -57,5 +57,8 @@ class HomeFragment : Fragment() {
         binding.UitgelichtProduct1.setOnClickListener(
             Navigation.createNavigateOnClickListener(R.id.action_homeFragment_to_kunstwerkFragment2)
         )
+        binding.NetBinnen.setOnClickListener(
+            Navigation.createNavigateOnClickListener(R.id.action_homeFragment_to_kunstwerkFragment2)
+        )
     }
 }
