@@ -29,13 +29,6 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         drawerLayout = findViewById(R.id.drawerLayout)
-
-
-//        val navController = this.findNavController(R.id.navHostFragment)
-//        NavigationUI.setupActionBarWithNavController(this, navController, drawerLayout)
-
-
-
         val navView : NavigationView = findViewById(R.id.navView)
         val navController = this.findNavController(R.id.navHostFragment)
         NavigationUI.setupActionBarWithNavController(this, navController, drawerLayout)

@@ -7,21 +7,16 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
-import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
-import com.example.devops_project_android_2122_h2_android.ui.repository.KunstwerkRepository
 import kotlinx.coroutines.launch
 
 class KunstwerkToevoegenViewModel(
     val database: HoopDatabaseDAO,
     application: Application): AndroidViewModel(application) {
-
-
-
     private val _saveEvent = MutableLiveData<Boolean>()
     val saveEvent: LiveData<Boolean>
         get() = _saveEvent
     private val db = HoopDatabase.getInstance(application.applicationContext)
-    private val repository = KunstwerkRepository(db)
+//    private val repository = KunstwerkRepository(db)
 
 
     init {
@@ -72,6 +67,5 @@ class KunstwerkToevoegenViewModel(
             clear()
 
         }
-
     }
 }

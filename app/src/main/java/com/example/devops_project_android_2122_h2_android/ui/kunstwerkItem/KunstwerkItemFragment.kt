@@ -1,5 +1,6 @@
 package com.example.devops_project_android_2122_h2_android.ui.kunstwerkItem
 
+import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
