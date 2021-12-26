@@ -29,6 +29,11 @@ class KunstwerkToonViewModel(
     val artwork: LiveData<List<ArtworkProperty>>
         get() = _artwork
 
+    private val _navigateToSelectedArtwork = MutableLiveData<ArtworkProperty?>()
+    val navigateToSelectedArtwork: LiveData<ArtworkProperty?>
+        get() = _navigateToSelectedArtwork
+
+
     private var viewModelJob = Job()
     private val coroutineScope = CoroutineScope(viewModelJob + Dispatchers.Main)
 
@@ -70,4 +75,10 @@ class KunstwerkToonViewModel(
         viewModelJob.cancel()
     }
 
+    fun displayArtworkDetails(artworkProperty: ArtworkProperty) {
+        _navigateToSelectedArtwork.value = artworkProperty
+    }
+    fun displayArtworkDetailsComplete() {
+        _navigateToSelectedArtwork.value = null
+    }
 }

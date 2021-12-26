@@ -10,7 +10,7 @@ import com.example.devops_project_android_2122_h2_android.databinding.ItemKunstw
 import com.example.devops_project_android_2122_h2_android.ui.network.ArtworkProperty
 
 
-class KunstwerkenRecycleViewAdapter : ListAdapter<ArtworkProperty, KunstwerkenRecycleViewAdapter.ArtworkPropertyViewHolder>(DiffCallback) {
+class KunstwerkenRecycleViewAdapter( val onClickListener: OnClickListener )  : ListAdapter<ArtworkProperty, KunstwerkenRecycleViewAdapter.ArtworkPropertyViewHolder>(DiffCallback) {
     class ArtworkPropertyViewHolder(private var binding:ItemKunstwerkenApiBinding) : RecyclerView.ViewHolder(binding.root){
         fun bind(artworkProperty: ArtworkProperty){
             binding.viewmodel = artworkProperty
@@ -44,7 +44,13 @@ class KunstwerkenRecycleViewAdapter : ListAdapter<ArtworkProperty, KunstwerkenRe
         position: Int
     ) {
         val artworkProperty = getItem(position)
+        holder.itemView.setOnClickListener{
+            onClickListener.onClick(artworkProperty)
+        }
         holder.bind(artworkProperty)
     }
 
+    class OnClickListener(val clickListener: (artworkProperty:ArtworkProperty) -> Unit) {
+        fun onClick(artworkProperty:ArtworkProperty) = clickListener(artworkProperty)
+    }
 }

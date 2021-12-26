@@ -1,7 +1,9 @@
 package com.example.devops_project_android_2122_h2_android.ui.network
 
+import android.os.Parcelable
 import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
 import com.squareup.moshi.Json
+import java.util.*
 
 data class ArtworkProperty(
 
@@ -12,8 +14,17 @@ data class ArtworkProperty(
     @Json(name = "description")
     var description: String,
     @Json(name = "imageUrl")
-    var imgurl: String
-
+    var imgurl: String,
+    @Json(name = "beginDatum")
+    var beginDatum: Date,
+    @Json(name = "eindDatum")
+    var eindDatum: Date,
+    @Json(name = "price")
+    var price: Double,
+    @Json(name = "collectieName")
+    var collectieName: String,
+    @Json(name = "categoryNaam")
+    var categoryNaam: String
 )
 
 data class ApiKunstwerkContainer (

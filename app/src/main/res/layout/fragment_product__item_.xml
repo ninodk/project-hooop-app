@@ -5,7 +5,7 @@
     <data>
 
         <variable
-            name="kunstwerkViewModel"
+            name="viewModel"
             type="com.example.devops_project_android_2122_h2_android.ui.kunstwerkItem.Kunstwerk_ItemViewModel" />
     </data>
 
@@ -55,14 +55,17 @@
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content">
 
-                            <androidx.viewpager.widget.ViewPager
+<!--                            <androidx.viewpager.widget.ViewPager-->
+                            <ImageView
                                 android:id="@+id/pager"
                                 android:layout_width="match_parent"
                                 android:layout_height="250dp"
                                 android:layout_alignParentStart="true"
                                 android:layout_alignParentLeft="true"
                                 android:layout_alignParentTop="true"
-                                android:background="@drawable/veiligproduct" />
+                                app:imageUrl="@{viewModel.selectedArtwork.imgurl}"
+                            />
+
 
 
                             <LinearLayout
@@ -91,69 +94,47 @@
                         app:cardElevation="2dp">
 
                         <LinearLayout
-                            android:layout_width="match_parent"
+                            android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_margin="@dimen/spacing_large"
-                            android:orientation="vertical">
-
-                            <TextView
-                                android:id="@+id/kunstwerkItemTitle"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:fontFamily="@font/poppins_semibold"
-                                android:text="@string/hoooppop"
-                                android:textAppearance="@style/TextAppearance.AppCompat.Large"
-                                android:textColor="@color/grey_90" />
-
-                            <TextView
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/spacing_medium"
-                                android:fontFamily="@font/poppins"
-                                android:text="@string/jean_marie_waelkens"
-                                android:textAppearance="@style/TextAppearance.AppCompat.Small"
-                                android:textColor="@color/grey_60" />
+                            android:orientation="horizontal">
 
                             <LinearLayout
-                                android:layout_width="match_parent"
+                                android:layout_width="238dp"
                                 android:layout_height="wrap_content"
-                                android:layout_marginTop="@dimen/spacing_large"
-                                android:gravity="center_vertical"
-                                android:orientation="horizontal">
+                                android:layout_margin="@dimen/spacing_large"
+                                android:orientation="vertical">
 
-                                <EditText
-                                    android:id="@+id/editTextNumber2"
+                                <TextView
+                                    android:id="@+id/kunstwerkItemTitle"
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="16dp"
-                                    android:autofillHints="Bod Geven"
-                                    android:ems="10"
-                                    android:hint="@string/mijn_bod"
+                                    android:fontFamily="@font/poppins_semibold"
+                                    android:text="@string/hoooppop"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                                    android:textColor="@color/grey_90" />
 
-                                    android:inputType="number"
-                                    android:minHeight="48dp"
-                                    android:textColorHint="#616161"
-                                    app:layout_constraintStart_toStartOf="parent"
-                                    app:layout_constraintTop_toBottomOf="@+id/textView8" />
-
-
-                                <View
-                                    android:layout_width="0dp"
-                                    android:layout_height="0dp"
-                                    android:layout_weight="1" />
-
-                                <Button
-                                    android:id="@+id/button"
+                                <TextView
                                     android:layout_width="wrap_content"
                                     android:layout_height="wrap_content"
-                                    android:layout_marginStart="16dp"
+                                    android:layout_marginTop="@dimen/spacing_medium"
                                     android:fontFamily="@font/poppins"
-                                    android:text="@string/plaats_bod"
-                                    app:layout_constraintStart_toEndOf="@+id/editTextNumber2"
-                                    app:layout_constraintTop_toBottomOf="@+id/textView8" />
+                                    android:text="@string/jean_marie_waelkens"
+                                    android:textAppearance="@style/TextAppearance.AppCompat.Small"
+                                    android:textColor="@color/grey_60" />
+
 
                             </LinearLayout>
 
+                            <TextView
+                                android:id="@+id/kunstwerkItemPrijs"
+                                android:layout_width="112dp"
+                                android:layout_height="74dp"
+                                android:fontFamily="@font/poppins_semibold"
+                                android:text="@{String.valueOf(viewModel.selectedArtwork.price)}"
+                                android:layout_marginTop="@dimen/H3"
+                                android:textAppearance="@style/TextAppearance.AppCompat.Large"
+                                android:textColor="@color/grey_90" />
                         </LinearLayout>
                     </androidx.cardview.widget.CardView>
 

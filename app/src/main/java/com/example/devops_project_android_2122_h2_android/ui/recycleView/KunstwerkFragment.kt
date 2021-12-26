@@ -41,24 +41,32 @@ class KunstwerkFragment : Fragment() {
 
         //databinding
         binding.kunstwerkRecycleViewViewModel = viewModel
+        binding.fotosGrid.adapter = KunstwerkenRecycleViewAdapter(KunstwerkenRecycleViewAdapter.OnClickListener{
+            viewModel.displayArtworkDetails(it)
+        })
         binding.lifecycleOwner = this
 
+        viewModel.navigateToSelectedArtwork.observe(this, Observer {
+            if (null != it){
+                this.findNavController().navigate(KunstwerkFragmentDirections.actionKunstwerkFragment2ToProductItemFragment(it))
+                viewModel.displayArtworkDetailsComplete()
+            }
+        })
         setOnClickListeners()
-        binding.fotosGrid.adapter = KunstwerkenRecycleViewAdapter()
         return binding.root
     }
 
     private fun setOnClickListeners() {
 
-//        binding.menuNav5.setOnClickListener(
-//            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_LoginFragment)
-//        )
-//        binding.menuNav1.setOnClickListener(
-//            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_homeFragment)
-//        )
-//        binding.menuNav4.setOnClickListener(
-//            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_kunstwerkToevoegenFragment)
-//        )
+        binding.menuNav5.setOnClickListener(
+            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_LoginFragment)
+        )
+        binding.menuNav1.setOnClickListener(
+            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_homeFragment)
+        )
+        binding.menuNav4.setOnClickListener(
+            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_kunstwerkToevoegenFragment)
+        )
 
     }
 }

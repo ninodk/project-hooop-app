@@ -61,9 +61,6 @@ class HomeFragment : Fragment() {
         binding.UitgelichtProduct1.setOnClickListener(
                 Navigation.createNavigateOnClickListener(R.id.action_homeFragment_to_product_Item_Fragment)
         )
-        binding.menuNav2.setOnClickListener(
-            Navigation.createNavigateOnClickListener(R.id.action_homeFragment_to_kunstwerkOverviewFromAPIFragment)
-        )
     }
 
 }
