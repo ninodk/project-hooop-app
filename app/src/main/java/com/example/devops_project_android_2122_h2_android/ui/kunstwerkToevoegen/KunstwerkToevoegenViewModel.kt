@@ -7,6 +7,7 @@ import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
+import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
 import kotlinx.coroutines.launch
 
 class KunstwerkToevoegenViewModel(
@@ -47,19 +48,19 @@ class KunstwerkToevoegenViewModel(
         _saveEvent.value = false
     }
 
-//    fun saveKunstwerk(newKunstwerk : String, newPrijs: Double){
-//        viewModelScope.launch{
-//            val kunstwerk = KunstwerkProperty()
-//            kunstwerk.titel = newKunstwerk
-//            kunstwerk.prijs = newPrijs
-//            //saveJokeToDatabase(joke)
-//            saveKunstwerkWithRepository(kunstwerk, kunstwerk)
-//        }
-//    }
+    fun saveKunstwerk(newKunstwerk : String, newPrijs: Double){
+        viewModelScope.launch{
+            val kunstwerk = KunstwerkData()
+            kunstwerk.titelKunstwerk = newKunstwerk
+            kunstwerk.prijs = newPrijs
+            saveKunstwerkToDatabase(kunstwerk, kunstwerk)
+        }
+    }
 
-//    suspend fun saveKunstwerkWithRepository(newKunstwerk: KunstwerkProperty, prijs: KunstwerkProperty){
-//        repository.createKunstwerk(newKunstwerk, prijs)
-//    }
+    //suspend methods
+    suspend fun saveKunstwerkToDatabase(newKunstwerk: KunstwerkData, prijs: KunstwerkData){
+        database.insert(newKunstwerk, prijs)
+    }
 
     fun onClear() {
         viewModelScope.launch {

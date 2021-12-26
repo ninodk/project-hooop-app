@@ -19,7 +19,7 @@ interface HoopDatabaseDAO {
     @Insert
     suspend fun insert(
         kunstwerk: KunstwerkData,
-        prijs:KunstwerkData
+        prijs: KunstwerkData
     )
 
     //Update

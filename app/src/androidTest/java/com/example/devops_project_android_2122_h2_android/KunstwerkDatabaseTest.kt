@@ -7,6 +7,10 @@ import com.example.devops_project_android_2122_h2_android.ui.database.HoopDataba
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
 import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
 import kotlinx.coroutines.runBlocking
+import org.hamcrest.CoreMatchers
+import org.hamcrest.MatcherAssert
+import org.hamcrest.core.IsNot
+import org.hamcrest.MatcherAssert.assertThat
 import org.junit.Assert.assertEquals
 import org.junit.After
 import org.junit.Before
@@ -49,9 +53,10 @@ class KunstwerkDatabaseTest {
     @Throws(Exception::class)
     fun insertAndGetNight() = runBlocking {
         val kunstwerk = KunstwerkData()
-        hooopDao.insert(kunstwerk)
+        hooopDao.insert(kunstwerk,kunstwerk)
+
         val getKunstwerk = hooopDao.get(1)
-        assertEquals(getKunstwerk.prijs, -1)
+        assertThat(getKunstwerk, IsNot.not(CoreMatchers.nullValue()))
     }
 }
 
