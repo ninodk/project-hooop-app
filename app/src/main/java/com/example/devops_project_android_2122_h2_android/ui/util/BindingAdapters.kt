@@ -18,7 +18,7 @@ fun bindRecyclerView(recyclerView: RecyclerView, data: List<ArtworkProperty>?) {
     adapter.submitList(data)
 }
 
-//zegt tegen de databinding dat deze binding adapter word uitgevoerd bij imageUrl bij de layout
+// zegt tegen de databinding dat deze binding adapter word uitgevoerd bij imageUrl bij de layout
 @BindingAdapter("imageUrl")
 fun bindImage(imgView: ImageView, imgUrl: String?) {
     imgUrl?.let {
@@ -27,8 +27,9 @@ fun bindImage(imgView: ImageView, imgUrl: String?) {
             .load(imgUri)
             .apply(
                 RequestOptions()
-                .placeholder(R.drawable.loading_animation)
-                .error(R.drawable.ic_broken_image))
+                    .placeholder(R.drawable.loading_animation)
+                    .error(R.drawable.ic_broken_image)
+            )
             .into(imgView)
     }
 }
@@ -49,4 +50,3 @@ fun bindStatus(statusImageView: ImageView, status: ArtworkApiStatus?) {
         }
     }
 }
-

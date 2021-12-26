@@ -6,7 +6,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.Navigation
 import com.example.devops_project_android_2122_h2_android.R
@@ -14,8 +13,8 @@ import com.example.devops_project_android_2122_h2_android.databinding.FragmentKu
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
 
 class KunstwerkToevoegenFragment : Fragment() {
-    lateinit var binding : FragmentKunstwerkToevoegenBinding
-    lateinit var viewModel : KunstwerkToevoegenViewModel
+    lateinit var binding: FragmentKunstwerkToevoegenBinding
+    lateinit var viewModel: KunstwerkToevoegenViewModel
 
     override fun onCreateView(
         inflater: LayoutInflater,
@@ -23,21 +22,27 @@ class KunstwerkToevoegenFragment : Fragment() {
         savedInstanceState: Bundle?
     ): View? {
 
-        binding = DataBindingUtil.inflate(inflater, R.layout.fragment_kunstwerk_toevoegen, container, false)
+        binding = DataBindingUtil.inflate(
+            inflater,
+            R.layout.fragment_kunstwerk_toevoegen,
+            container,
+            false
+        )
 
-        //Get an instance of the appContext to setup the database
+        // Get an instance of the appContext to setup the database
         val appContext = requireNotNull(this.activity).application
         val dataSource = HoopDatabase.getInstance(appContext).hoopDatabaseDAO
 
-        //use a factory to pass the database reference to the viewModel
+        // use a factory to pass the database reference to the viewModel
         val viewModelFactory = KunstwerkViewModelFactory(dataSource, appContext)
-        viewModel = ViewModelProvider(this, viewModelFactory).get(KunstwerkToevoegenViewModel::class.java)
+        viewModel =
+            ViewModelProvider(this, viewModelFactory).get(KunstwerkToevoegenViewModel::class.java)
 
         binding.viewModel = viewModel
 
-        //this call allows to automatically update the livedata
-        //Meaning: no more resets or whatsoever
-        binding.setLifecycleOwner (this)
+        // this call allows to automatically update the livedata
+        // Meaning: no more resets or whatsoever
+        binding.setLifecycleOwner(this)
 
         setOnClickListeners()
 //        viewModel.saveEvent.observe(viewLifecycleOwner, Observer { saveEvent ->
@@ -52,11 +57,9 @@ class KunstwerkToevoegenFragment : Fragment() {
 //            }
 //        })
         return binding.root
-
     }
 
     private fun setOnClickListeners() {
-
         binding.menuNav5.setOnClickListener(
             Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_LoginFragment)
         )
@@ -66,6 +69,5 @@ class KunstwerkToevoegenFragment : Fragment() {
         binding.menuNavMidden.setOnClickListener(
             Navigation.createNavigateOnClickListener(R.id.action_kunstwerkToevoegenFragment_to_kunstwerkFragment2)
         )
-
     }
 }

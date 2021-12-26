@@ -2,7 +2,6 @@ package com.example.devops_project_android_2122_h2_android.ui.kunstwerkToevoegen
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.viewModelScope
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
@@ -11,61 +10,26 @@ import kotlinx.coroutines.launch
 
 class KunstwerkToevoegenViewModel(
     val database: HoopDatabaseDAO,
-    application: Application): AndroidViewModel(application) {
+    application: Application
+) : AndroidViewModel(application) {
     private val _saveEvent = MutableLiveData<Boolean>()
-    val saveEvent: LiveData<Boolean>
-        get() = _saveEvent
     private val db = HoopDatabase.getInstance(application.applicationContext)
-//    private val repository = KunstwerkRepository(db)
-
-
     init {
         _saveEvent.value = false
     }
-
-    /**
-     * If this is true, immediately `show()` a toast and call `doneShowingSnackbar()`.
-     */
-    private var _showSnackbarEvent = MutableLiveData<Boolean>()
-
-    val showSnackBarEvent: LiveData<Boolean>
-        get() = _showSnackbarEvent
-
-//    fun doneShowingSnackbar() {
-//        _showSnackbarEvent.value = false
-//    }
 
     private suspend fun clear() {
         database.clear()
     }
 
-    fun KunstwerkToevoegenClick(){
+    fun KunstwerkToevoegenClick() {
         _saveEvent.value = true
     }
-
-    fun saveEventDone(){
-        _saveEvent.value = false
-    }
-
-//    fun saveKunstwerk(newKunstwerk : String, newPrijs: Double){
-//        viewModelScope.launch{
-//            val kunstwerk = KunstwerkProperty()
-//            kunstwerk.titel = newKunstwerk
-//            kunstwerk.prijs = newPrijs
-//            //saveJokeToDatabase(joke)
-//            saveKunstwerkWithRepository(kunstwerk, kunstwerk)
-//        }
-//    }
-
-//    suspend fun saveKunstwerkWithRepository(newKunstwerk: KunstwerkProperty, prijs: KunstwerkProperty){
-//        repository.createKunstwerk(newKunstwerk, prijs)
-//    }
 
     fun onClear() {
         viewModelScope.launch {
             // Clear the database table.
             clear()
-
         }
     }
 }

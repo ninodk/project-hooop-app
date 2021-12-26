@@ -9,27 +9,37 @@ import org.junit.Test
 import org.junit.runner.RunWith
 
 @RunWith(AndroidJUnit4::class)
-class KunstwerkToonViewModelTest{
+class KunstwerkToonViewModelTest {
     @get:Rule
     var instantExecutorRule = InstantTaskExecutorRule()
 
     @Test
-    fun simple_test(){
-        assertThat(1,`is` (1))
+    fun simple_test() {
+        assertThat(
+            1,
+            `is`
+                (
+                1
+            )
+        )
     }
 
     @Test
-    fun failed(){
-        assertThat(2,`is` (1))
+    fun failed() {
+        assertThat(
+            2,
+            `is`
+                (
+                1
+            )
+        )
     }
 
     @Test
-    fun simple_viewModel_test(){
-        //val jokeViewModel = JokeViewModel()
-
-        //Moet dit anders gebruik je geen Observer
-        //val value = jokeViewModel.currentJoke.getOrAwaitValue()
-        //assertThat(value.currentJoke,not(nullValue()))
-
+    fun simple_viewModel_test() {
+        // val jokeViewModel = JokeViewModel()
+        // Moet dit anders gebruik je geen Observer
+        // val value = jokeViewModel.currentJoke.getOrAwaitValue()
+        // assertThat(value.currentJoke,not(nullValue()))
     }
 }

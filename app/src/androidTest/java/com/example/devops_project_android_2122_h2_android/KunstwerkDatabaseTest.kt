@@ -7,8 +7,8 @@ import com.example.devops_project_android_2122_h2_android.ui.database.HoopDataba
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
 import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
 import kotlinx.coroutines.runBlocking
-import org.junit.Assert.assertEquals
 import org.junit.After
+import org.junit.Assert.assertEquals
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -32,13 +32,13 @@ class KunstwerkDatabaseTest {
         // Using an in-memory database because the information stored here disappears when the
         // process is killed.
         db = Room.inMemoryDatabaseBuilder(context, HoopDatabase::class.java)
-                // Allowing main thread queries, just for testing.
-                .allowMainThreadQueries()
-                .build()
+            // Allowing main thread queries, just for testing.
+            .allowMainThreadQueries()
+            .build()
         hooopDao = db.hoopDatabaseDAO
     }
 
-    //krijg hier dat db has not been initialized
+    // krijg hier dat db has not been initialized
     @After
     @Throws(IOException::class)
     fun closeDb() {
@@ -54,4 +54,3 @@ class KunstwerkDatabaseTest {
         assertEquals(getKunstwerk.prijs, -1)
     }
 }
-
