@@ -13,17 +13,7 @@ data class KunstwerkData(
     @ColumnInfo(name = "kunstwerk_titel")
     @Json(name = "name") var titelKunstwerk: String = "",
 
-
     @ColumnInfo(name = "kunstwerk_prijs")
-    @Json(name="price")var prijs: Double = -1.0
+    @Json(name = "price") var prijs: Double = -1.0
 
 )
-//convert Kunstwerk to ApiKunstwerk
-//fun List<KunstwerkData>.asDomainModel() : List<KunstwerkProperty>{
-//    return map {
-//        KunstwerkProperty(
-//            titel = it.titelKunstwerk,
-//            prijs = it.prijs
-//        )
-//    }
-//}

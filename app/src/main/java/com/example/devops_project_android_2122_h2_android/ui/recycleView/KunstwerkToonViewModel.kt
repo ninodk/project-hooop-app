@@ -14,8 +14,7 @@ import kotlinx.coroutines.launch
 enum class ArtworkApiStatus { LOADING, ERROR, DONE }
 
 class KunstwerkToonViewModel(
-    val database : HoopDatabaseDAO,
-    //val database: HoopService,
+    val database: HoopDatabaseDAO,
     application: Application
 ) : AndroidViewModel(application) {
     private val _status = MutableLiveData<ArtworkApiStatus>()
@@ -32,7 +31,6 @@ class KunstwerkToonViewModel(
     private val _navigateToSelectedArtwork = MutableLiveData<ArtworkProperty?>()
     val navigateToSelectedArtwork: LiveData<ArtworkProperty?>
         get() = _navigateToSelectedArtwork
-
 
     private var viewModelJob = Job()
     private val coroutineScope = CoroutineScope(viewModelJob + Dispatchers.Main)
@@ -58,7 +56,7 @@ class KunstwerkToonViewModel(
             var getPropertiesDeferred = ArtworkApi.retrofitService.getArtwork()
             try {
                 _status.value = ArtworkApiStatus.LOADING
-                //dit word gerunt op een thread door Retrofit
+                // dit word gerunt op een thread door Retrofit
                 var listResult = getPropertiesDeferred.await()
                 _status.value = ArtworkApiStatus.DONE
                 _artwork.value = listResult
@@ -68,7 +66,6 @@ class KunstwerkToonViewModel(
             }
         }
     }
-
 
     override fun onCleared() {
         super.onCleared()

@@ -1,6 +1,5 @@
 package com.example.devops_project_android_2122_h2_android.ui.kunstwerkItem
 
-import android.annotation.SuppressLint
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -12,14 +11,13 @@ import androidx.navigation.Navigation
 import com.example.devops_project_android_2122_h2_android.R
 import com.example.devops_project_android_2122_h2_android.databinding.FragmentProductItemBinding
 
-
-
 class Product_Item_Fragment : Fragment() {
     private lateinit var viewModel: Kunstwerk_ItemViewModel
     private lateinit var binding: FragmentProductItemBinding
 
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         @Suppress("UNUSED_VARIABLE")
@@ -34,12 +32,12 @@ class Product_Item_Fragment : Fragment() {
 
         // Specify the current activity as the lifecycle owner of the binding. This is used so that
         // the binding can observe LiveData updates
-        val artworkProperty = Product_Item_FragmentArgs.fromBundle(requireArguments()).selectedArtwork
+        val artworkProperty =
+            Product_Item_FragmentArgs.fromBundle(requireArguments()).selectedArtwork
         val viewModelFactory = KunstwerkItemViewModelFactory(artworkProperty, application)
-
-
         binding.viewModel = ViewModelProvider(
-            this, viewModelFactory).get(Kunstwerk_ItemViewModel::class.java)
+            this, viewModelFactory
+        ).get(Kunstwerk_ItemViewModel::class.java)
         binding.setLifecycleOwner(this)
         return binding.root
     }
@@ -57,6 +55,5 @@ class Product_Item_Fragment : Fragment() {
         binding.menuNav1.setOnClickListener(
             Navigation.createNavigateOnClickListener(R.id.action_product_Item_Fragment_to_homeFragment)
         )
-
     }
 }

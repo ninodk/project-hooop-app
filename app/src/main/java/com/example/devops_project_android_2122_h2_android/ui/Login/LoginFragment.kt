@@ -30,39 +30,36 @@ class LoginFragment : Fragment() {
     }
 
     override fun onCreateView(
-            inflater: LayoutInflater, container: ViewGroup?,
-            savedInstanceState: Bundle?
+        inflater: LayoutInflater,
+        container: ViewGroup?,
+        savedInstanceState: Bundle?
     ): View? {
         // Inflate the layout for this fragment
         val view = inflater.inflate(R.layout.fragment_login, container, false)
 
-        //OAUTH
+        // OAUTH
         account = Auth0(
-                "FhKg1EKIn9ffOAsjZXcmIEsmnjAJ0XsN",
-                "dev-1yjp-jfg.us.auth0.com"
+            "FhKg1EKIn9ffOAsjZXcmIEsmnjAJ0XsN",
+            "dev-1yjp-jfg.us.auth0.com"
         )
 
         val homebutton = view.findViewById<ImageView>(R.id.menu_nav_1)
         homebutton?.setOnClickListener(
-                Navigation.createNavigateOnClickListener(R.id.action_LoginFragment_to_homeFragment)
+            Navigation.createNavigateOnClickListener(R.id.action_LoginFragment_to_homeFragment)
         )
 
         val kunstwerkButton = view.findViewById<ImageView>(R.id.menu_nav_midden)
         kunstwerkButton?.setOnClickListener(
-                Navigation.createNavigateOnClickListener(R.id.action_LoginFragment_to_kunstwerkFragment2)
+            Navigation.createNavigateOnClickListener(R.id.action_LoginFragment_to_kunstwerkFragment2)
         )
-
-
         val toevoegenButton = view.findViewById<ImageView>(R.id.menu_nav_4)
         toevoegenButton?.setOnClickListener(
-                Navigation.createNavigateOnClickListener(R.id.action_LoginFragment_to_kunstwerkToevoegenFragment)
+            Navigation.createNavigateOnClickListener(R.id.action_LoginFragment_to_kunstwerkToevoegenFragment)
         )
-
         val button = view.findViewById<Button>(R.id.loginbutton)
         button?.setOnClickListener {
             loginWithBrowser()
         }
-
         val logoutbutton = view.findViewById<Button>(R.id.logout_button)
         logoutbutton?.setOnClickListener {
             logout()
@@ -78,7 +75,7 @@ class LoginFragment : Fragment() {
     private fun checkIfToken() {
         val token = CredentialsManager.getAccessToken(requireContext())
         if (token != null) {
-            //checking if the token works...
+            // checking if the token works...
             showUserProfile(token)
         } else {
             Toast.makeText(context, "Token doesn't exist", Toast.LENGTH_SHORT).show()
@@ -93,22 +90,28 @@ class LoginFragment : Fragment() {
         }
     }
 
-
     private fun loginWithBrowser() {
         // Setup the WebAuthProvider, using the custom scheme and scope.
 
         WebAuthProvider.login(account)
-                .withScheme("demo")
-                .withScope("openid profile email")
-                // Launch the authentication passing the callback where the results will be received
-                .start(requireContext(), object : Callback<Credentials, AuthenticationException> {
+            .withScheme("demo")
+            .withScope("openid profile email")
+            // Launch the authentication passing the callback where the results will be received
+            .start(
+                requireContext(),
+                object : Callback<Credentials,
+                        AuthenticationException> {
                     // Called when there is an authentication failure
-                    override fun onFailure(exception: AuthenticationException) {
+                    override fun onFailure(
+                        exception: AuthenticationException
+                    ) {
                         loggedIn = false
                     }
 
                     // Called when authentication completed successfully
-                    override fun onSuccess(credentials: Credentials) {
+                    override fun onSuccess(
+                        credentials: Credentials
+                    ) {
                         // Get the access token from the credentials object.
                         // This can be used to call APIs
                         val accessToken = credentials.accessToken
@@ -118,13 +121,17 @@ class LoginFragment : Fragment() {
                         checkIfToken()
                         setLoggedInText()
                     }
-                })
+                }
+            )
     }
 
     private fun logout() {
         WebAuthProvider.logout(account)
-                .withScheme("demo")
-                .start(requireContext(), object : Callback<Void?, AuthenticationException> {
+            .withScheme("demo")
+            .start(
+                requireContext(),
+                object : Callback<Void?,
+                        AuthenticationException> {
                     override fun onSuccess(payload: Void?) {
                         Toast.makeText(context, "logout OK", Toast.LENGTH_SHORT).show()
                         loggedIn = false
@@ -134,7 +141,8 @@ class LoginFragment : Fragment() {
                     override fun onFailure(error: AuthenticationException) {
                         Toast.makeText(context, "logout NOK", Toast.LENGTH_SHORT).show()
                     }
-                })
+                }
+            )
     }
 
     private fun showUserProfile(accessToken: String) {
@@ -142,25 +150,21 @@ class LoginFragment : Fragment() {
 
         // With the access token, call `userInfo` and get the profile from Auth0.
         client.userInfo(accessToken)
-                .start(object : Callback<UserProfile, AuthenticationException> {
-                    override fun onFailure(exception: AuthenticationException) {
-                        Timber.i(exception.stackTraceToString())
-                        loggedIn = false
-                        setLoggedInText()
-                    }
+            .start(object : Callback<UserProfile, AuthenticationException> {
+                override fun onFailure(exception: AuthenticationException) {
+                    Timber.i(exception.stackTraceToString())
+                    loggedIn = false
+                    setLoggedInText()
+                }
 
-                    override fun onSuccess(profile: UserProfile) {
-                        // We have the user's profile!
-                        Timber.i("SUCCESS! got the user profile")
-                        val email = profile.email
-                        val name = profile.name
-                        loggedIn = true
-                        setLoggedInText()
-                    }
-                })
-
-
+                override fun onSuccess(profile: UserProfile) {
+                    // We have the user's profile!
+                    Timber.i("SUCCESS! got the user profile")
+                    val email = profile.email
+                    val name = profile.name
+                    loggedIn = true
+                    setLoggedInText()
+                }
+            })
     }
-
-
 }

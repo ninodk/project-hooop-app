@@ -7,7 +7,6 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.databinding.DataBindingUtil
 import androidx.fragment.app.Fragment
-import androidx.fragment.app.FragmentActivity
 import androidx.navigation.Navigation
 import com.example.devops_project_android_2122_h2_android.R
 import com.example.devops_project_android_2122_h2_android.databinding.FragmentOverOnsBinding
@@ -17,7 +16,8 @@ class OverOns_Fragment : Fragment() {
 
     @SuppressLint("UseRequireInsteadOfGet")
     override fun onCreateView(
-        inflater: LayoutInflater, container: ViewGroup?,
+        inflater: LayoutInflater,
+        container: ViewGroup?,
         savedInstanceState: Bundle?
     ): View? {
         binding = DataBindingUtil.inflate(
@@ -28,9 +28,9 @@ class OverOns_Fragment : Fragment() {
         )
 
         val fm = getActivity()!!.getSupportFragmentManager()
-        binding.telefoonIcon.setOnClickListener{
+        binding.telefoonIcon.setOnClickListener {
             var dialog = DialoogVensterFragment()
-            dialog.show(fm,"custom Dialog")
+            dialog.show(fm, "custom Dialog")
         }
 
         setOnClickListeners()
@@ -38,9 +38,6 @@ class OverOns_Fragment : Fragment() {
         // the binding can observe LiveData updates
         binding.setLifecycleOwner(this)
         return binding.root
-
-
-
     }
 
     private fun setOnClickListeners() {
@@ -58,6 +55,4 @@ class OverOns_Fragment : Fragment() {
             Navigation.createNavigateOnClickListener(R.id.action_overOns_Fragment_to_kunstwerkFragment2)
         )
     }
-
-
 }
