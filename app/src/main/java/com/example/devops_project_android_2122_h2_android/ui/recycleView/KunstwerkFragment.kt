@@ -14,6 +14,7 @@ import androidx.navigation.fragment.findNavController
 import com.example.devops_project_android_2122_h2_android.R
 import com.example.devops_project_android_2122_h2_android.databinding.FragmentHomeBinding
 import com.example.devops_project_android_2122_h2_android.databinding.FragmentRecycleviewBinding
+import com.example.devops_project_android_2122_h2_android.databinding.ItemKunstwerkenApiBinding
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
 
 class KunstwerkFragment : Fragment() {
@@ -43,41 +44,21 @@ class KunstwerkFragment : Fragment() {
         binding.lifecycleOwner = this
 
         setOnClickListeners()
-
-        //filling the list: Kunstwerk adapter
-        val adapter = KunstwerkenRecycleViewAdapter(KunstwerkRecycleviewListener {
-            kunstwerkId ->  viewModel.onKunstwerkClicked(kunstwerkId)
-        })
-        binding.schilderijenRecyclerView.adapter = adapter
-
-        viewModel.navigateToKunstwerk.observe(this, Observer { kunstwerk -> kunstwerk?.let {
-            this.findNavController().navigate(
-                KunstwerkFragmentDirections.actionKunstwerkFragment2ToProductItemFragment())
-            viewModel.onKunstwerkNavigated()
-        } })
-
-        //watch the data:
-        viewModel.kunstwerken.observe(viewLifecycleOwner, Observer{
-            it?.let {
-                adapter.submitList(it)
-            }
-            //don't change the adapters data, use the ListAdapter feature:
-            // adapter.submitList(it)
-        })
+        binding.fotosGrid.adapter = KunstwerkenRecycleViewAdapter()
         return binding.root
     }
 
     private fun setOnClickListeners() {
 
-        binding.menuNav5.setOnClickListener(
-            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_LoginFragment)
-        )
-        binding.menuNav1.setOnClickListener(
-            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_homeFragment)
-        )
-        binding.menuNav4.setOnClickListener(
-            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_kunstwerkToevoegenFragment)
-        )
+//        binding.menuNav5.setOnClickListener(
+//            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_LoginFragment)
+//        )
+//        binding.menuNav1.setOnClickListener(
+//            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_homeFragment)
+//        )
+//        binding.menuNav4.setOnClickListener(
+//            Navigation.createNavigateOnClickListener(R.id.action_kunstwerkFragment2_to_kunstwerkToevoegenFragment)
+//        )
 
     }
 }

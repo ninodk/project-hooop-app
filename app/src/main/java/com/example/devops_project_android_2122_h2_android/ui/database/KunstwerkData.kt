@@ -3,7 +3,6 @@ package com.example.devops_project_android_2122_h2_android.ui.database
 import androidx.room.ColumnInfo
 import androidx.room.Entity
 import androidx.room.PrimaryKey
-import com.example.devops_project_android_2122_h2_android.ui.network.KunstwerkProperty
 import com.squareup.moshi.Json
 
 @Entity(tableName = "kunstwerk_table")
@@ -20,11 +19,11 @@ data class KunstwerkData(
 
 )
 //convert Kunstwerk to ApiKunstwerk
-fun List<KunstwerkData>.asDomainModel() : List<KunstwerkProperty>{
-    return map {
-        KunstwerkProperty(
-            titel = it.titelKunstwerk,
-            prijs = it.prijs
-        )
-    }
-}
+//fun List<KunstwerkData>.asDomainModel() : List<KunstwerkProperty>{
+//    return map {
+//        KunstwerkProperty(
+//            titel = it.titelKunstwerk,
+//            prijs = it.prijs
+//        )
+//    }
+//}

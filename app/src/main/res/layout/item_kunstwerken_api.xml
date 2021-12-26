@@ -4,8 +4,8 @@
     xmlns:tools="http://schemas.android.com/tools">
     <data>
         <variable
-            name="property"
-            type="com.example.devops_project_android_2122_h2_android.ui.network.KunstwerkProperty" />
+            name="viewmodel"
+            type="com.example.devops_project_android_2122_h2_android.ui.network.ArtworkProperty" />
     </data>
     <ImageView
         android:id="@+id/mars_image"
@@ -14,6 +14,6 @@
         android:scaleType="centerCrop"
         android:adjustViewBounds="true"
         android:padding="2dp"
-        app:imageUrl="@{property.foto}"
+        app:imageUrl="@{viewmodel.imgurl}"
         tools:src="@tools:sample/backgrounds/scenic"/>
 </layout>

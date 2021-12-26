@@ -8,7 +8,6 @@ import androidx.lifecycle.viewModelScope
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
 import com.example.devops_project_android_2122_h2_android.ui.database.KunstwerkData
-import com.example.devops_project_android_2122_h2_android.ui.network.KunstwerkProperty
 import com.example.devops_project_android_2122_h2_android.ui.repository.KunstwerkRepository
 import kotlinx.coroutines.launch
 
@@ -53,33 +52,19 @@ class KunstwerkToevoegenViewModel(
         _saveEvent.value = false
     }
 
-//    fun saveKunstwerk(newKunstwerk: String, newprijs: Double){
+//    fun saveKunstwerk(newKunstwerk : String, newPrijs: Double){
 //        viewModelScope.launch{
 //            val kunstwerk = KunstwerkProperty()
 //            kunstwerk.titel = newKunstwerk
-//            kunstwerk.beschrijving
-//            kunstwerk.prijs = newprijs
-//            saveJokeWithRepository(kunstwerk)
+//            kunstwerk.prijs = newPrijs
+//            //saveJokeToDatabase(joke)
+//            saveKunstwerkWithRepository(kunstwerk, kunstwerk)
 //        }
 //    }
 
-    fun saveKunstwerk(newKunstwerk : String, newPrijs: Double){
-        viewModelScope.launch{
-            val kunstwerk = KunstwerkProperty()
-            kunstwerk.titel = newKunstwerk
-            kunstwerk.prijs = newPrijs
-            //saveJokeToDatabase(joke)
-            saveKunstwerkWithRepository(kunstwerk, kunstwerk)
-        }
-    }
-    //suspend methods
-    suspend fun saveKunstwerkToDatabase(newKunstwerk: KunstwerkData, prijs: KunstwerkData){
-        database.insert(newKunstwerk, prijs)
-    }
-
-    suspend fun saveKunstwerkWithRepository(newKunstwerk: KunstwerkProperty, prijs: KunstwerkProperty){
-        repository.createKunstwerk(newKunstwerk, prijs)
-    }
+//    suspend fun saveKunstwerkWithRepository(newKunstwerk: KunstwerkProperty, prijs: KunstwerkProperty){
+//        repository.createKunstwerk(newKunstwerk, prijs)
+//    }
 
     fun onClear() {
         viewModelScope.launch {
@@ -88,7 +73,5 @@ class KunstwerkToevoegenViewModel(
 
         }
 
-        // Show a snackbar message, because it's friendly.
-//        _showSnackbarEvent.value = true
     }
 }

@@ -6,6 +6,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabaseDAO
 import com.example.devops_project_android_2122_h2_android.ui.network.ArtworkApi
+import com.example.devops_project_android_2122_h2_android.ui.network.ArtworkProperty
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -19,13 +20,19 @@ class KunstwerkToonViewModel(
 
     //var kunstwerken = database.getArtworks()
     var kunstwerken = database.getAllKunstwerkLive()
-    private val _response = MutableLiveData<String>()
+
+    private val _status = MutableLiveData<String>()
 
     // The external immutable LiveData for the response String
-    val response: LiveData<String>
-        get() = _response
-    private var viewModelJob = Job()
+    val status: LiveData<String>
+        get() = _status
 
+    private val _artwork = MutableLiveData<List<ArtworkProperty>>()
+
+    val artwork: LiveData<List<ArtworkProperty>>
+        get() = _artwork
+
+    private var viewModelJob = Job()
     private val coroutineScope = CoroutineScope(viewModelJob + Dispatchers.Main)
 
     private val _navigateToKunstwerkDetail = MutableLiveData<Long?>()
@@ -43,30 +50,26 @@ class KunstwerkToonViewModel(
     fun onKunstwerkNavigated() {
         _navigateToKunstwerkDetail.value = null
     }
-    var listResult=null
 
     private fun getArtwork() {
         coroutineScope.launch {
-            var getArtDeferred = ArtworkApi.retrofitService.getProperties()
+            var getPropertiesDeferred = ArtworkApi.retrofitService.getArtwork()
             try {
-                var listResult = getArtDeferred.await()
-                _response.value = "succes: ${listResult.totalAmount} Artwork retrievedNEW ${listResult.artworks.first().id}"
-                listResult.artworks.forEach {
-                       artworkX -> println(artworkX.name)
+                var listResult = getPropertiesDeferred.await()
+                if(listResult.size > 0){
+                    _artwork.value = listResult
                 }
-               // kunstwerken = database.getArtworks()
+
+            } catch (t: Throwable) {
+                _status.value = "Failure: " + t.message
             }
-            catch (e : Exception){
-                _response.value = "Failure: ${e.message}"
-
-            }
-
-
         }
     }
+
 
     override fun onCleared() {
         super.onCleared()
         viewModelJob.cancel()
     }
+
 }

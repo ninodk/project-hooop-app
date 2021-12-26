@@ -4,7 +4,6 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.Transformations
 import com.example.devops_project_android_2122_h2_android.ui.apiCommunication.data.ArtworkX
 import com.example.devops_project_android_2122_h2_android.ui.database.HoopDatabase
-import com.example.devops_project_android_2122_h2_android.ui.database.asDomainModel
 import com.example.devops_project_android_2122_h2_android.ui.network.*
 import com.example.devops_project_android_2122_h2_android.ui.network.KunstwerkApi.mockPutKunstwerk
 import kotlinx.coroutines.Dispatchers
@@ -35,10 +34,10 @@ class KunstwerkRepository(private val database: HoopDatabase) {
 
 
     //Network call
-    val kunstwerken: LiveData<List<KunstwerkProperty>> =
-        Transformations.map(database.hoopDatabaseDAO.getAllKunstwerkLive()){
-            it.asDomainModel()
-        }
+//    val kunstwerken: LiveData<List<KunstwerkProperty>> =
+//        Transformations.map(database.hoopDatabaseDAO.getAllKunstwerkLive()){
+//            it.asDomainModel()
+//        }
 
     //Database call
     suspend fun refreshKunstwerken(){
@@ -50,14 +49,14 @@ class KunstwerkRepository(private val database: HoopDatabase) {
         }
     }
 
-    suspend fun createKunstwerk(newKunstwerk: KunstwerkProperty, newPrijs: KunstwerkProperty): KunstwerkProperty {
-        val newApiKunstwerk = ApiKunstwerk(
-            kunstwerkNaam = newKunstwerk.titel,
-            kunstwerkPrijs = newPrijs.prijs)
-
-        val checkApiKunstwerk = KunstwerkApi.retrofitService.mockPutKunstwerk(newApiKunstwerk)
-
-        database.hoopDatabaseDAO.insertKunstwerk(checkApiKunstwerk.asDatabaseKunstwerk())
-        return newKunstwerk
-    }
+//    suspend fun createKunstwerk(newKunstwerk: KunstwerkProperty, newPrijs: KunstwerkProperty): KunstwerkProperty {
+//        val newApiKunstwerk = ApiKunstwerk(
+//            kunstwerkNaam = newKunstwerk.titel,
+//            kunstwerkPrijs = newPrijs.prijs)
+//
+//        val checkApiKunstwerk = KunstwerkApi.retrofitService.mockPutKunstwerk(newApiKunstwerk)
+//
+//        database.hoopDatabaseDAO.insertKunstwerk(checkApiKunstwerk.asDatabaseKunstwerk())
+//        return newKunstwerk
+//    }
 }
