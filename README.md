@@ -55,6 +55,10 @@ Hier wordt de detail van het kunstwerk getoond
 Hier kan er een kunstwerk worden toegevoegd, Hier is er de mogelijkheid om een kunstwerk toe te voegen naar de lokale databank en de lokale databank te legen
 
 ### Homepagina
+Homepagina is de startpagina van de applicatie waar men kan navigeren 
+
+### Over
+Hier staat er meer informatie op van HOOOP
 
 
 
