@@ -55,7 +55,7 @@ class HomeFragment : Fragment() {
             Navigation.createNavigateOnClickListener(R.id.action_homeFragment_to_kunstwerkToevoegenFragment)
         )
         binding.UitgelichtProduct1.setOnClickListener(
-            Navigation.createNavigateOnClickListener(R.id.action_homeFragment_to_product_Item_Fragment)
+            Navigation.createNavigateOnClickListener(R.id.action_homeFragment_to_kunstwerkFragment2)
         )
     }
 }

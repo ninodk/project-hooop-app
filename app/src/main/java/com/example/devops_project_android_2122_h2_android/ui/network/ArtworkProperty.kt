@@ -22,4 +22,5 @@ data class ArtworkProperty(
     var price: Double
 ) : Parcelable {
     var prijs: String = "€$price"
+
 }

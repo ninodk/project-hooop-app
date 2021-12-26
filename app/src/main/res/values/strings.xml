@@ -84,6 +84,9 @@
     <string name="checkout">Checkout</string>
     <string name="display_price">€%,0f</string>
     <string name="collectie">Collectie</string>
+    <string name="collection_ja">Collectie</string>
+    <string name="collection_nee">Er is geen collectie</string>
+    <string name="display_type">Collectie: %s</string>
 
 
 </resources>

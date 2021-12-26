@@ -4,6 +4,8 @@ import android.app.Application
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
+import androidx.lifecycle.Transformations
+import com.example.devops_project_android_2122_h2_android.R
 import com.example.devops_project_android_2122_h2_android.ui.network.ArtworkProperty
 
 class Kunstwerk_ItemViewModel(artworkProperty: ArtworkProperty, app: Application) :
