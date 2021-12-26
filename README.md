@@ -1,0 +1,64 @@
+# {{devops-project-android-2122-h2-android}}
+## Technologieën
+Gradle 4.1.1
+Kotlin 1.4.10
+
+## Used Technology
+> Fill in this information e.g. SQL Server, SQL Lite, NuGet pacetc.
+- Database:
+ - google.android.material
+ - androidx.constraintlayout
+ - com.google.android.material
+ - androidx.recyclerview
+ - androidx.navigation
+ - androidx.legacy
+ - androidx.lifecycle
+ - androidx.test.ext
+ - com.google.firebase
+ - org.hamcrest
+ - org.robolectric
+ - androidx.arch.core
+ - androidx.test.ext
+ - androidx.test.espresso
+ - androidx.lifecycle
+ - com.jakewharton.timber
+ - androidx.room
+ - com.squareup.retrofit2
+ - com.squareup.moshi
+ - com.github.bumptech.glide
+ - com.squareup.okhttp3
+
+## Features en schermen
+### Login
+Inloggen via Auth0.
+
+### Navigatie
+Hier kunnen we navigeren door de hele app.
+
+### Zijnavigatie
+Hier is er een zijbalk navigatie
+
+### BottomNavigatie
+Hier is er een navigatie beneden
+
+### Kunstwerk Ontdek
+Hier wordt er een lijst getoond met alle kunstwerken
+
+### Kunstwerk Detail
+Hier wordt de detail van het kunstwerk getoond
+
+### Kunstwerk Toevoegen
+Hier kan er een kunstwerk worden toegevoegd, Hier is er de mogelijkheid om een kunstwerk toe te voegen naar de lokale databank en de lokale databank te legen
+
+### Homepagina
+
+
+
+## Members
+> Fill in this information
+- Groupmember 1 : {{JohnCheeKinChow}} - {{Chow}} - {{Chee Kin John}} 
+- Groupmember 2 : {{GitHub Username}} - {{Dorothee}} - {{Everaert}}
+- Groupmember 3 : {{GitHub Username}} - {{Nino}} - {{DeKerpel}}
+- Groupmember 4 : {{GitHub Username}} - {{Ruben}} - {{Heye}}
+- Groupmember 5 : {{GitHub Username}} - {{Mattheus}} - {{Firstname}}
+- Groupmember 6 : {{GitHub Username}} - {{Samy}} - {{Firstname}}
